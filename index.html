@@ -75,6 +75,20 @@
     color: inherit;
     pointer-events: auto;
   }
+    img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .photo-info {
+    z-index: 2;
+  }
   @media (max-width: 600px) {
     body {
       font-size: 9px;
@@ -128,6 +142,7 @@
     fetch('images.json').then(r => r.json())
   ]).then(([cv, items]) => {
     const gallery = document.getElementById('gallery');
+    gallery.addEventListener('contextmenu', e => e.preventDefault());
     let current = [];                                   // info of the latest project start
     items.forEach((item, idx) => {
       const file = typeof item === 'string' ? item : item.file;
@@ -140,6 +155,7 @@
       const img = document.createElement('img');
       img.src = 'images/' + encodeURIComponent(file);
       img.alt = '';
+      img.draggable = false;
       wrap.append(img);
 
       let box = null;

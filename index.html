@@ -54,7 +54,8 @@
   .photo.has-info {
     cursor: pointer;
   }
-  .photo-info {
+  .photo-info,
+  .photo-summary {
     display: none;
     position: absolute;
     top: 0px;
@@ -65,11 +66,19 @@
     box-sizing: border-box;
     pointer-events: none;
   }
-  .photo-info.open {
+  .photo-info.open,
+  .photo-summary.open {
     display: block;
   }
   .photo-info.cv {
     white-space: pre-wrap;
+  }
+  .photo-summary {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    box-sizing: content-box;
+    width: 50ch;                    /* text width in characters - keep equal to SUMMARY.ch in reorder.html */
+    max-width: calc(90% - 36px);    /* never wider than the photo (36px = left + right padding) */
   }
   .photo-info a {
     color: inherit;
@@ -86,14 +95,16 @@
     inset: 0;
     z-index: 1;
   }
-  .photo-info {
+  .photo-info,
+  .photo-summary {
     z-index: 2;
   }
   @media (max-width: 600px) {
     body {
       font-size: 9px;
     }
-    .photo-info {
+    .photo-info,
+    .photo-summary {
       top: 6px;
       left: 8px;
       padding: 6px 9px;
@@ -150,6 +161,9 @@
         const own = Object.entries(item).filter(([k, v]) => k !== 'file' && k !== 'title' && String(v).trim());
         if (own.length) current = own;                  // a photo with info starts a new project
       }
+      const infoLines = current.filter(([k]) => k !== 'summary');
+      const summary = (current.find(([k]) => k === 'summary') || [])[1];
+
       const wrap = document.createElement('div');
       wrap.className = 'photo';
       const img = document.createElement('img');
@@ -158,28 +172,52 @@
       img.draggable = false;
       wrap.append(img);
 
-      let box = null;
+      let box = null, sbox = null;
       if (idx === 0 && cv.trim()) {                     // first photo: shows the CV text
         box = document.createElement('div');
         box.className = 'photo-info cv';
         addLinked(box, cv.trim());
-      } else if (current.length) {                      // other photos: info of their project
+      } else if (infoLines.length) {                    // other photos: info of their project
         box = document.createElement('div');
         box.className = 'photo-info';
-        current.forEach(([k, v]) => {
+        infoLines.forEach(([k, v]) => {
           const line = document.createElement('div');
           line.textContent = k + ': ' + v;
           box.append(line);
         });
       }
-      if (box) {
+      if (summary && summary.trim()) {                  // summary text of the project
+        sbox = document.createElement('div');
+        sbox.className = 'photo-summary';
+        sbox.textContent = summary.trim();
+      }
+
+      if (box || sbox) {
         wrap.classList.add('has-info');
+        const stateOf = () => box && box.classList.contains('open') ? 'info'
+                            : sbox && sbox.classList.contains('open') ? 'summary' : 'none';
+        const show = which => {
+          document.querySelectorAll('.photo-info.open, .photo-summary.open').forEach(b => b.classList.remove('open'));
+          if (which === 'info' && box) box.classList.add('open');
+          if (which === 'summary' && sbox) sbox.classList.add('open');
+        };
+        let lastClick = 0, before = 'none';
         wrap.addEventListener('click', () => {
-          const open = !box.classList.contains('open');
-          document.querySelectorAll('.photo-info.open').forEach(b => b.classList.remove('open'));
-          box.classList.toggle('open', open);
+          const now = Date.now();
+          if (sbox && now - lastClick < 350) {          // double click / double tap = like right click
+            lastClick = 0;
+            show(before === 'none' ? 'summary' : 'none');
+            return;
+          }
+          lastClick = now; before = stateOf();
+          show(before === 'none' ? 'info' : 'none');    // left click: info, or close what is open
         });
-        wrap.append(box);
+        wrap.addEventListener('contextmenu', e => {     // right click: summary, or close what is open
+          e.preventDefault();
+          show(stateOf() === 'none' ? 'summary' : 'none');
+        });
+        if (box) wrap.append(box);
+        if (sbox) wrap.append(sbox);
       }
       gallery.append(wrap);
     });

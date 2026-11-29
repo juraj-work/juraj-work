@@ -83,7 +83,7 @@
   const RENAMED = { type: 'function' };   // new name -> old name, so existing values are carried over
   const IMG_EXT = /\.(jpe?g|png|webp|gif)$/i;
   const $ = id => document.getElementById(id);
-  let items = [], lastFiles = [], dirHandle = null, selected = null, dirty = false;
+  let items = [], lastFiles = [], dirHandle = null, selected = null, dirty = false, sizeRun = 0;
   let dragItem = null, dragBlock = [], blockMode = false;
   const inputs = {};
 
@@ -261,21 +261,66 @@
     let removed = 0;
     for (const s of saved) {
       const f = typeof s === 'string' ? s : s.file;          // accepts plain names and {file, function, ...} entries
-      if (byName.has(f)) { items.push(makeItem(f, byName.get(f), false, typeof s === 'object' ? readInfo(s) : null)); byName.delete(f); }
+      if (byName.has(f)) {
+        const size = typeof s === 'object' && +s.w > 0 && +s.h > 0 ? { w: +s.w, h: +s.h } : null;
+        items.push(makeItem(f, byName.get(f), false, typeof s === 'object' ? readInfo(s) : null, size)); byName.delete(f);
+      }
       else removed++;
     }
-    [...byName.keys()].sort(natCmp).forEach(n => items.push(makeItem(n, byName.get(n), true, null)));
+    [...byName.keys()].sort(natCmp).forEach(n => items.push(makeItem(n, byName.get(n), true, null, null)));
     selected = null; showPanel();
     render();
     setDirty(false);
     const added = items.filter(i => i.isNew).length;
     setStatus((jsonText ? 'Loaded from images.json. ' : 'No images.json found - using alphabetical order. ') + `${items.length} images` + (added ? `, ${added} new` : '') + (removed ? `, ${removed} missing entries removed` : ''));
     if (added || removed) $('save').disabled = false;
+    fillSizes();
+  }
+
+  /* ---------- image sizes (the site uses them so pages can load lazily without jumping) ---------- */
+  async function imageSize(blob) {
+    try {
+      const head = new Uint8Array(await blob.slice(0, 1 << 20).arrayBuffer());       // header is enough, no need to decode the image
+      if (head[0] === 0xFF && head[1] === 0xD8) {                                    // JPEG: find the frame header
+        let i = 2;
+        while (i + 9 < head.length) {
+          if (head[i] !== 0xFF) { i++; continue; }
+          const m = head[i + 1];
+          if (m === 0xFF) { i++; continue; }
+          if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {
+            return { h: (head[i + 5] << 8) | head[i + 6], w: (head[i + 7] << 8) | head[i + 8] };
+          }
+          i += 2 + ((head[i + 2] << 8) | head[i + 3]);
+        }
+      }
+      if (head[0] === 0x89 && head[1] === 0x50) {                                    // PNG
+        const dv = new DataView(head.buffer);
+        return { w: dv.getUint32(16), h: dv.getUint32(20) };
+      }
+    } catch (e) {}
+    return new Promise(res => {                                                      // anything else: let the browser read it
+      const im = new Image(), u = URL.createObjectURL(blob);
+      im.onload = () => { res({ w: im.naturalWidth, h: im.naturalHeight }); URL.revokeObjectURL(u); };
+      im.onerror = () => { res(null); URL.revokeObjectURL(u); };
+      im.src = u;
+    });
+  }
+  async function fillSizes() {
+    const token = ++sizeRun;
+    const todo = items.filter(i => !i.w);
+    if (!todo.length) return;
+    for (let k = 0; k < todo.length; k++) {
+      if (token !== sizeRun) return;
+      setStatus(`Reading image sizes... ${k + 1} / ${todo.length}`);
+      const sz = await imageSize(todo[k].blob);
+      if (sz && sz.w > 0 && sz.h > 0) { todo[k].w = sz.w; todo[k].h = sz.h; }
+    }
+    if (token === sizeRun) { setDirty(true); setStatus('Image sizes added - click Save'); }
   }
 
   /* ---------- cards ---------- */
-  function makeItem(file, blob, isNew, info) {
-    const item = { file, isNew, info, url: URL.createObjectURL(blob) };
+  function makeItem(file, blob, isNew, info, size) {
+    const item = { file, isNew, info, blob, w: size ? size.w : 0, h: size ? size.h : 0, url: URL.createObjectURL(blob) };
     const card = document.createElement('div'); card.className = 'card';
     const thumb = document.createElement('div'); thumb.className = 'thumb'; thumb.draggable = true;
     const img = document.createElement('img'); img.src = item.url; img.loading = 'lazy'; img.decoding = 'async';
@@ -354,9 +399,11 @@
   /* ---------- save ---------- */
   $('save').onclick = async () => {
     const entry = i => {
-      if (!i.info) return JSON.stringify(i.file);
+      const hasSize = i.w > 0 && i.h > 0;
+      if (!i.info && !hasSize) return JSON.stringify(i.file);
       const o = { file: i.file };
-      FIELDS.forEach(f => { o[f] = i.info[f].trim(); });
+      if (i.info) FIELDS.forEach(f => { o[f] = i.info[f].trim(); });
+      if (hasSize) { o.w = i.w; o.h = i.h; }
       return JSON.stringify(o);
     };
     const text = '[\n' + items.map(i => '  ' + entry(i)).join(',\n') + '\n]\n';

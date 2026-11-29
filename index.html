@@ -1,34 +1,29 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-
-<meta name="robots" content="noai, noimageai">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="f792625b-0197-425e-8e45-253b0f00996d"></script>
-
-<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
-<meta property="og:title" content="Portfolio">
-<meta property="og:description" content="Juraj Bozic">
-<meta property="og:image" content="thumbnail.jpg">
-<meta property="og:url" content="https://www.juraj.work">
-<meta property="og:type" content="website">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfolio">
-<meta name="twitter:description" content="Juraj Bozic">
-<meta name="twitter:image" content="thumbnail.jpg">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
-<title>juraj.work</title>
-<link rel="icon" href="favicon.jpg" type="image/x-icon">
+
+<title>Juraj Božić – Architecture Portfolio</title>
+<meta name="description" content="Architecture portfolio of Juraj Božić, mag.ing.arch., based in Hamburg, Germany.">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="https://www.juraj.work/">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+
+<!-- link previews (Facebook, LinkedIn, WhatsApp, X) -->
+<meta property="og:title" content="Juraj Božić – Architecture Portfolio">
+<meta property="og:description" content="Architecture portfolio of Juraj Božić, mag.ing.arch., based in Hamburg, Germany.">
+<meta property="og:image" content="https://www.juraj.work/thumbnail.jpg">
+<meta property="og:url" content="https://www.juraj.work/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="fonts/fonts.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f792625b-0197-425e-8e45-253b0f00996d"></script>
+
 <style>
-  html {
-    color-scheme: only light;
-  }
+  html { color-scheme: only light; }
   body {
     margin: 0;
     font-family: "Inter", sans-serif;
@@ -41,186 +36,168 @@
     display: block;
     width: 100%;
     height: auto;
-  }
-  .text-section {
-    max-width: 1500px;
-    margin: 80px auto;
-    padding: 0 2cm;
-    text-align: center;
-  }
-  .photo {
-    position: relative;
-  }
-  .photo.has-info {
-    cursor: pointer;
-  }
-  .photo-info,
-  .photo-summary {
-    display: none;
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
-    padding: 12px 18px;
-    max-width: 90%;
-    box-sizing: border-box;
-    pointer-events: none;
-  }
-  .photo-info.open,
-  .photo-summary.open {
-    display: block;
-  }
-  .photo-info.cv {
-    white-space: pre-wrap;
-  }
-  .photo-summary {
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    box-sizing: content-box;
-    width: 50ch;                    /* text width in characters - keep equal to SUMMARY.ch in reorder.html */
-    max-width: calc(90% - 36px);    /* never wider than the photo (36px = left + right padding) */
-  }
-  .photo-info a {
-    color: inherit;
-    pointer-events: auto;
-  }
-    img {
     -webkit-user-drag: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .photo::after {
-    content: "";
+
+  /* contact block */
+  .text-section { max-width: 1500px; margin: 80px auto; padding: 22em 2cm 30em; text-align: center; }
+  .text-section p { margin: 0 0 5.1em; }
+  .text-section p:last-of-type { margin-bottom: 0; }
+  .text-section a { color: inherit; }
+
+  /* photos (the transparent layer on top keeps the image itself from being picked) */
+  .photo { position: relative; }
+  .photo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .photo.has-info { cursor: pointer; }
+  .photo.has-info:focus-visible { outline: 2px solid #000; outline-offset: -2px; }
+
+  /* info / summary / hint boxes */
+  .photo-info, .photo-summary, #hint {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88));
+    white-space: pre-wrap;
+    pointer-events: none;
+  }
+  .photo-info, .photo-summary {
+    display: none;
     position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-  .photo-info,
-  .photo-summary {
+    top: 0;
+    left: 0;
     z-index: 2;
+    padding: 12px 18px;
+    max-width: 90%;
+    box-sizing: border-box;
   }
+  [data-open="info"] .photo-info,
+  [data-open="summary"] .photo-summary { display: block; }
+  .photo-info a { color: inherit; pointer-events: auto; }
+  .photo-summary {
+    overflow-wrap: break-word;
+    box-sizing: content-box;
+    width: 50ch;                    /* characters per row - keep equal to SUMMARY.ch in reorder.html */
+    max-width: calc(90% - 36px);
+  }
+  #hint { position: fixed; bottom: 0; left: 0; z-index: 5; padding: 6px 14px; }
+
   @media (max-width: 600px) {
-    body {
-      font-size: 9px;
-    }
-    .photo-info,
-    .photo-summary {
-      top: 6px;
-      left: 8px;
-      padding: 6px 9px;
-    }
+    body { font-size: 11px; }
+    .photo-info, .photo-summary { padding: 6px 9px; font-size: min(1em, 2.5vw); }   /* 50 characters always fit */
+    .photo-summary { max-width: calc(100% - 18px); }
   }
 </style>
 </head>
 <body>
 
-  <div id="gallery"></div>
+  <main id="gallery"></main>
 
-  <div class="text-section">
-    <br><br><br><br><br><br><br><br><br><br><br><br><br>
-    Juraj Božić, mag.ing.arch.<br>
-    Hamburg, Germany<br>
-    juraj.bozic@tutamail.com<br>
-    <a href="https://www.linkedin.com/in/juraj-bozic" style="display:inline-block; color:black;" target="_blank">www.linkedin.com/in/juraj-bozic</a><br>
-    <br><br><br>
-    
-    Worked for:<br>
-    <a href="https://katusickocbek.com/" style="display:inline-block; color:black;" target="_blank">Katušić Kocbek Arhitekti</a><br>
-    <a href="https://www.kap4.hr/projekti.html" style="display:inline-block; color:black;" target="_blank">KAP4</a><br>
-    <a href="https://3eprojekti.hr/portfolio/" style="display:inline-block; color:black;" target="_blank">3E Projekti</a><br>
-    <a href=" https://www.skaioffice.de/portfolio/" style="display:inline-block; color:black;" target="_blank">Siemer Kramer Architekten Ingenieure</a><br>
-    <a href="https://andreas-heller.de/" style="display:inline-block; color:black;" target="_blank">Studio Andreas Heller</a><br>
-   
-   <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+  <section class="text-section">
+    <p>
+      Juraj Božić, mag.ing.arch.<br>
+      Hamburg, Germany<br>
+      <a href="mailto:juraj.bozic@tutamail.com">juraj.bozic@tutamail.com</a><br>
+      <a href="https://www.linkedin.com/in/juraj-bozic" target="_blank" rel="noopener">www.linkedin.com/in/juraj-bozic</a>
+    </p>
+    <p>
+      Worked for:<br>
+      <a href="https://katusickocbek.com/" target="_blank" rel="noopener">Katušić Kocbek Arhitekti</a><br>
+      <a href="https://www.kap4.hr/projekti.html" target="_blank" rel="noopener">KAP4</a><br>
+      <a href="https://3eprojekti.hr/portfolio/" target="_blank" rel="noopener">3E Projekti</a><br>
+      <a href="https://www.skaioffice.de/portfolio/" target="_blank" rel="noopener">Siemer Kramer Architekten Ingenieure</a><br>
+      <a href="https://andreas-heller.de/" target="_blank" rel="noopener">Studio Andreas Heller</a>
+    </p>
     <a id="bottom"></a>
-  </div>
+  </section>
+
+  <div id="hint" hidden></div>
 
 <script>
   // writes text into an element and turns web / e-mail addresses into links
   function addLinked(el, text) {
     text.split(/(https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.-]+)/g).forEach((part, i) => {
-      if (i % 2 === 0) { el.append(part); return; }
+      if (i % 2 === 0) return el.append(part);
       const a = document.createElement('a');
       a.textContent = part;
       a.href = part.includes('@') ? 'mailto:' + part : (part.startsWith('http') ? part : 'https://' + part);
       a.target = '_blank';
+      a.rel = 'noopener';
       el.append(a);
     });
   }
 
   Promise.all([
-    fetch('cv.txt').then(r => r.ok ? r.text() : '').catch(() => ''),   // text shown when the first photo is clicked
+    fetch('cv.txt').then(r => r.ok ? r.text() : '').catch(() => ''),   // shown when the first photo is clicked
     fetch('images.json').then(r => r.json())
   ]).then(([cv, items]) => {
     const gallery = document.getElementById('gallery');
-    gallery.addEventListener('contextmenu', e => e.preventDefault());
-    let current = [];                                   // info of the latest project start
+    const hint = document.getElementById('hint');
+    const closeAll = () => document.querySelectorAll('[data-open]').forEach(p => delete p.dataset.open);
+
+    gallery.addEventListener('contextmenu', e => { e.preventDefault(); hint.hidden = true; });
+    gallery.addEventListener('click', () => { hint.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+    let current = {};                                   // info of the latest project start
     items.forEach((item, idx) => {
-      const file = typeof item === 'string' ? item : item.file;
-      if (typeof item === 'object') {
-        const own = Object.entries(item).filter(([k, v]) => k !== 'file' && k !== 'title' && String(v).trim());
-        if (own.length) current = own;                  // a photo with info starts a new project
+      const data = typeof item === 'string' ? { file: item } : item;
+      const own = {};
+      for (const [k, v] of Object.entries(data)) {
+        if (!['file', 'title', 'w', 'h'].includes(k) && String(v).trim()) own[k] = v;
       }
-      const infoLines = current.filter(([k]) => k !== 'summary');
-      const summary = (current.find(([k]) => k === 'summary') || [])[1];
+      if (Object.keys(own).length) current = own;      // a photo with info starts a new project
+      const { summary, ...info } = current;
 
       const wrap = document.createElement('div');
       wrap.className = 'photo';
       const img = document.createElement('img');
-      img.src = 'images/' + encodeURIComponent(file);
-      img.alt = '';
+      img.src = 'images/' + encodeURIComponent(data.file);
+      img.alt = [info.type, info.location, info.year].filter(Boolean).join(', ');
       img.draggable = false;
+      if (data.w > 0 && data.h > 0) {                  // size known: reserve the space, load when near the screen
+        img.width = data.w; img.height = data.h;
+        img.loading = idx < 2 ? 'eager' : 'lazy';
+      }
       wrap.append(img);
 
-      let box = null, sbox = null;
-      if (idx === 0 && cv.trim()) {                     // first photo: shows the CV text
-        box = document.createElement('div');
-        box.className = 'photo-info cv';
-        addLinked(box, cv.trim());
-      } else if (infoLines.length) {                    // other photos: info of their project
-        box = document.createElement('div');
-        box.className = 'photo-info';
-        infoLines.forEach(([k, v]) => {
-          const line = document.createElement('div');
-          line.textContent = k + ': ' + v;
-          box.append(line);
-        });
-      }
-      if (summary && summary.trim()) {                  // summary text of the project
-        sbox = document.createElement('div');
-        sbox.className = 'photo-summary';
-        sbox.textContent = summary.trim();
-      }
+      // info box (the first photo shows the CV) and summary box
+      const infoText = idx === 0 && cv.trim() ? cv.trim() : Object.entries(info).map(([k, v]) => k + ': ' + v).join('\n');
+      const box = infoText && document.createElement('div');
+      const sbox = summary && summary.trim() && document.createElement('div');
+      if (box) { box.className = 'photo-info'; addLinked(box, infoText); wrap.append(box); }
+      if (sbox) { sbox.className = 'photo-summary'; sbox.textContent = summary.trim(); wrap.append(sbox); }
 
       if (box || sbox) {
         wrap.classList.add('has-info');
-        const stateOf = () => box && box.classList.contains('open') ? 'info'
-                            : sbox && sbox.classList.contains('open') ? 'summary' : 'none';
-        const show = which => {
-          document.querySelectorAll('.photo-info.open, .photo-summary.open').forEach(b => b.classList.remove('open'));
-          if (which === 'info' && box) box.classList.add('open');
-          if (which === 'summary' && sbox) sbox.classList.add('open');
+        wrap.tabIndex = 0;
+        // opens the given box, or closes whatever is open on this photo
+        const toggle = which => {
+          const isOpen = 'open' in wrap.dataset;
+          closeAll();
+          if (!isOpen && (which === 'info' ? box : sbox)) wrap.dataset.open = which;
         };
-        let lastClick = 0, before = 'none';
-        wrap.addEventListener('click', () => {
-          const now = Date.now();
-          if (sbox && now - lastClick < 350) {          // double click / double tap = like right click
-            lastClick = 0;
-            show(before === 'none' ? 'summary' : 'none');
-            return;
-          }
-          lastClick = now; before = stateOf();
-          show(before === 'none' ? 'info' : 'none');    // left click: info, or close what is open
+        let last = 0, wasOpen = false;
+        wrap.addEventListener('click', () => {         // left click = info, double click / double tap = summary
+          const now = Date.now(), double = sbox && now - last < 350;
+          last = double ? 0 : now;
+          if (double) { closeAll(); if (!wasOpen) wrap.dataset.open = 'summary'; return; }
+          wasOpen = 'open' in wrap.dataset;
+          toggle('info');
         });
-        wrap.addEventListener('contextmenu', e => {     // right click: summary, or close what is open
-          e.preventDefault();
-          show(stateOf() === 'none' ? 'summary' : 'none');
+        wrap.addEventListener('contextmenu', () => toggle('summary'));   // right click = summary
+        wrap.addEventListener('keydown', e => {                          // Enter = info, Shift+Enter = summary
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e.shiftKey ? 'summary' : 'info'); }
         });
-        if (box) wrap.append(box);
-        if (sbox) wrap.append(sbox);
       }
       gallery.append(wrap);
     });
+
+    // hint: stays until the first click on a photo
+    if (gallery.querySelector('.has-info')) {
+      hint.textContent = matchMedia('(pointer: coarse)').matches
+        ? 'Tap: info  ·  Double-tap: summary'
+        : 'Left click: info  ·  Right click: summary';
+      hint.hidden = false;
+    }
   }).catch(err => console.error('images.json could not be loaded:', err));
 </script>
 

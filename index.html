@@ -48,16 +48,15 @@
   .text-section a { color: inherit; }
 
   /* photos (the transparent layer on top keeps the image itself from being picked) */
-  .photo { position: relative; }
+  .photo { position: relative; touch-action: manipulation; }   /* manipulation: double-tap does not zoom */
   .photo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .photo.has-info { cursor: pointer; }
-  .photo.has-info:focus-visible { outline: 2px solid #000; outline-offset: -2px; }
+  .has-info .photo { cursor: pointer; }
 
-  /* info / summary / hint boxes */
+  /* info and summary boxes in the top-left corner of every photo of a project.
+     body[data-open] says which ones are shown: "info", "summary", or not set (nothing) */
   .photo-info, .photo-summary, #hint {
     background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88));
     white-space: pre-wrap;
-    pointer-events: none;
   }
   .photo-info, .photo-summary {
     display: none;
@@ -65,9 +64,10 @@
     top: 0;
     left: 0;
     z-index: 2;
-    padding: 12px 18px;
-    max-width: 90%;
     box-sizing: border-box;
+    max-width: 100%;
+    padding: 12px 18px;
+    pointer-events: none;
   }
   [data-open="info"] .photo-info,
   [data-open="summary"] .photo-summary { display: block; }
@@ -76,9 +76,9 @@
     overflow-wrap: break-word;
     box-sizing: content-box;
     width: 50ch;                    /* characters per row - keep equal to SUMMARY.ch in reorder.html */
-    max-width: calc(90% - 36px);
+    max-width: calc(100% - 36px);   /* never wider than the photo (36px = left + right padding) */
   }
-  #hint { position: fixed; bottom: 0; left: 0; z-index: 5; padding: 6px 14px; }
+  #hint { position: fixed; bottom: 0; left: 0; z-index: 5; padding: 6px 14px; pointer-events: none; }
 
   @media (max-width: 600px) {
     body { font-size: 11px; }
@@ -126,18 +126,35 @@
   }
 
   Promise.all([
-    fetch('cv.txt').then(r => r.ok ? r.text() : '').catch(() => ''),   // shown when the first photo is clicked
+    fetch('cv.txt').then(r => r.ok ? r.text() : '').catch(() => ''),   // shown as the info of the first photo
     fetch('images.json').then(r => r.json())
   ]).then(([cv, items]) => {
     const gallery = document.getElementById('gallery');
     const hint = document.getElementById('hint');
-    const closeAll = () => document.querySelectorAll('[data-open]').forEach(p => delete p.dataset.open);
+    const has = { info: false, summary: false };       // does any photo have an info / summary box?
 
-    gallery.addEventListener('contextmenu', e => { e.preventDefault(); hint.hidden = true; });
-    gallery.addEventListener('click', () => { hint.hidden = true; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+    // one state for the whole page: body[data-open] is "info", "summary" or not set (nothing shown)
+    const close = () => { delete document.body.dataset.open; };
+    const next = () => {                               // each click: next step, after the last one nothing again
+      const steps = ['info', 'summary'].filter(k => has[k]);
+      const now = document.body.dataset.open;
+      close();
+      if (!now) { if (steps.length) document.body.dataset.open = steps[0]; }
+      else { const i = steps.indexOf(now); if (i >= 0 && i + 1 < steps.length) document.body.dataset.open = steps[i + 1]; }
+    };
 
-    let current = {};                                   // info of the latest project start
+    gallery.addEventListener('click', e => {
+      hint.hidden = true;
+      if (!e.target.closest('a')) next();              // a link in the CV: just follow it
+    });
+    gallery.addEventListener('contextmenu', e => e.preventDefault());   // no right-click menu on the photos
+    document.addEventListener('keydown', e => {        // keyboard: i = same as a click, Esc = close
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'i') next();
+    });
+
+    let current = {};                                  // info of the latest project start
     items.forEach((item, idx) => {
       const data = typeof item === 'string' ? { file: item } : item;
       const own = {};
@@ -159,43 +176,30 @@
       }
       wrap.append(img);
 
-      // info box (the first photo shows the CV) and summary box
-      const infoText = idx === 0 && cv.trim() ? cv.trim() : Object.entries(info).map(([k, v]) => k + ': ' + v).join('\n');
-      const box = infoText && document.createElement('div');
-      const sbox = summary && summary.trim() && document.createElement('div');
-      if (box) { box.className = 'photo-info'; addLinked(box, infoText); wrap.append(box); }
-      if (sbox) { sbox.className = 'photo-summary'; sbox.textContent = summary.trim(); wrap.append(sbox); }
-
-      if (box || sbox) {
-        wrap.classList.add('has-info');
-        wrap.tabIndex = 0;
-        // opens the given box, or closes whatever is open on this photo
-        const toggle = which => {
-          const isOpen = 'open' in wrap.dataset;
-          closeAll();
-          if (!isOpen && (which === 'info' ? box : sbox)) wrap.dataset.open = which;
-        };
-        let last = 0, wasOpen = false;
-        wrap.addEventListener('click', () => {         // left click = info, double click / double tap = summary
-          const now = Date.now(), double = sbox && now - last < 350;
-          last = double ? 0 : now;
-          if (double) { closeAll(); if (!wasOpen) wrap.dataset.open = 'summary'; return; }
-          wasOpen = 'open' in wrap.dataset;
-          toggle('info');
-        });
-        wrap.addEventListener('contextmenu', () => toggle('summary'));   // right click = summary
-        wrap.addEventListener('keydown', e => {                          // Enter = info, Shift+Enter = summary
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e.shiftKey ? 'summary' : 'info'); }
-        });
+      // every photo of a project gets the info and the summary of its project (the very first photo shows the CV)
+      const text = idx === 0 && cv.trim() ? cv.trim() : Object.entries(info).map(([k, v]) => k + ': ' + v).join('\n');
+      if (text) {
+        const box = document.createElement('div');
+        box.className = 'photo-info';
+        addLinked(box, text);
+        wrap.append(box);
+        has.info = true;
+      }
+      if (summary && summary.trim()) {
+        const sbox = document.createElement('div');
+        sbox.className = 'photo-summary';
+        sbox.textContent = summary.trim();
+        wrap.append(sbox);
+        has.summary = true;
       }
       gallery.append(wrap);
     });
 
-    // hint: stays until the first click on a photo
-    if (gallery.querySelector('.has-info')) {
-      hint.textContent = matchMedia('(pointer: coarse)').matches
-        ? 'Tap: info  ·  Double-tap: summary'
-        : 'Left click: info  ·  Right click: summary';
+    // hint: stays until the first click
+    if (has.info || has.summary) {
+      gallery.classList.add('has-info');
+      const verb = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
+      hint.textContent = has.summary ? verb + ': info  ·  ' + verb + ' again: summary' : verb + ': info';
       hint.hidden = false;
     }
   }).catch(err => console.error('images.json could not be loaded:', err));

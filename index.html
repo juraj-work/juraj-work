@@ -52,13 +52,9 @@
   .photo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
   .has-info .photo { cursor: pointer; }
 
-  /* info and summary boxes in the top-left corner of every photo of a project.
-     body[data-open] says which ones are shown: "info", "summary", or not set (nothing) */
-  .photo-info, .photo-summary, #hint {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88));
-    white-space: pre-wrap;
-  }
-  .photo-info, .photo-summary {
+  /* info and summary: one panel in the top-left corner of every photo of a project.
+     body[data-open] says what is shown: "info", "summary" or "info summary" (big screens: side by side) */
+  .photo-box {
     display: none;
     position: absolute;
     top: 0;
@@ -67,23 +63,31 @@
     box-sizing: border-box;
     max-width: 100%;
     padding: 12px 18px;
+    gap: 24px;
+    align-items: flex-start;
     pointer-events: none;
   }
-  [data-open="info"] .photo-info,
-  [data-open="summary"] .photo-summary { display: block; }
+  .photo-box, #hint {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88));
+    white-space: pre-wrap;
+  }
+  [data-open~="info"] .photo-box.with-info,
+  [data-open~="summary"] .photo-box.with-summary { display: flex; }
+  .photo-info, .photo-summary { display: none; }
+  [data-open~="info"] .photo-info,
+  [data-open~="summary"] .photo-summary { display: block; }
+  .photo-info { min-width: 0; }
   .photo-info a { color: inherit; pointer-events: auto; }
   .photo-summary {
-    overflow-wrap: break-word;
-    box-sizing: content-box;
+    flex: none;
     width: 50ch;                    /* characters per row - keep equal to SUMMARY.ch in reorder.html */
-    max-width: calc(100% - 36px);   /* never wider than the photo (36px = left + right padding) */
+    overflow-wrap: break-word;
   }
   #hint { position: fixed; bottom: 0; left: 0; z-index: 5; padding: 6px 14px; pointer-events: none; }
 
   @media (max-width: 600px) {
     body { font-size: 11px; }
-    .photo-info, .photo-summary { padding: 6px 9px; font-size: min(1em, 2.5vw); }   /* 50 characters always fit */
-    .photo-summary { max-width: calc(100% - 18px); }
+    .photo-box { padding: 6px 9px; font-size: min(1em, 2.5vw); }          /* 50 characters always fit */
   }
 </style>
 </head>
@@ -133,10 +137,13 @@
     const hint = document.getElementById('hint');
     const has = { info: false, summary: false };       // does any photo have an info / summary box?
 
-    // one state for the whole page: body[data-open] is "info", "summary" or not set (nothing shown)
+    // one state for the whole page: body[data-open] is "info", "summary", "info summary" or not set (nothing shown)
+    const bigScreen = matchMedia('(min-width: 1100px)');
     const close = () => { delete document.body.dataset.open; };
     const next = () => {                               // each click: next step, after the last one nothing again
-      const steps = ['info', 'summary'].filter(k => has[k]);
+      const layers = ['info', 'summary'].filter(k => has[k]);
+      // big screen: info, then info + summary together. small screen: info, then summary alone
+      const steps = bigScreen.matches ? layers.map((_, i) => layers.slice(0, i + 1).join(' ')) : layers;
       const now = document.body.dataset.open;
       close();
       if (!now) { if (steps.length) document.body.dataset.open = steps[0]; }
@@ -148,6 +155,7 @@
       if (!e.target.closest('a')) next();              // a link in the CV: just follow it
     });
     gallery.addEventListener('contextmenu', e => e.preventDefault());   // no right-click menu on the photos
+    bigScreen.addEventListener('change', close);       // window changed size: start clean
     document.addEventListener('keydown', e => {        // keyboard: i = same as a click, Esc = close
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') close();
@@ -177,21 +185,26 @@
       wrap.append(img);
 
       // every photo of a project gets the info and the summary of its project (the very first photo shows the CV)
+      const box = document.createElement('div');
+      box.className = 'photo-box';
       const text = idx === 0 && cv.trim() ? cv.trim() : Object.entries(info).map(([k, v]) => k + ': ' + v).join('\n');
       if (text) {
-        const box = document.createElement('div');
-        box.className = 'photo-info';
-        addLinked(box, text);
-        wrap.append(box);
+        const el = document.createElement('div');
+        el.className = 'photo-info';
+        addLinked(el, text);
+        box.append(el);
+        box.classList.add('with-info');
         has.info = true;
       }
       if (summary && summary.trim()) {
-        const sbox = document.createElement('div');
-        sbox.className = 'photo-summary';
-        sbox.textContent = summary.trim();
-        wrap.append(sbox);
+        const el = document.createElement('div');
+        el.className = 'photo-summary';
+        el.textContent = summary.trim();
+        box.append(el);
+        box.classList.add('with-summary');
         has.summary = true;
       }
+      if (box.children.length) wrap.append(box);
       gallery.append(wrap);
     });
 
@@ -199,7 +212,9 @@
     if (has.info || has.summary) {
       gallery.classList.add('has-info');
       const verb = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
-      hint.textContent = has.summary ? verb + ': info  ·  ' + verb + ' again: summary' : verb + ': info';
+      hint.textContent = !has.summary ? verb + ': info'
+        : bigScreen.matches ? verb + ': info  ·  ' + verb + ' again: info and summary'
+        : verb + ': info  ·  ' + verb + ' again: summary';
       hint.hidden = false;
     }
   }).catch(err => console.error('images.json could not be loaded:', err));

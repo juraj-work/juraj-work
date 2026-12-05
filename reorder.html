@@ -53,7 +53,7 @@
   Drag a photo by its picture to move it. Click a photo to fill in its info. A photo with info starts a project:
   all following photos belong to it until the next photo with info (same colour bar on top).
   Dragging a project's first photo moves the whole project; hold Shift to move only that one photo.
-  On the site: left-click shows the info, right-click (double-tap on a phone) shows the summary. The summary box here has the same width and font as on the site and is limited to 5 rows.
+  On the site: a click shows the info of all projects, the next click hides it. The summary field is kept in images.json, but the site does not show it at the moment.
 </div>
 
 <div id="layout">
@@ -79,7 +79,7 @@
                'Design Architect', 'Landscape Architect', 'BIM Manager', 'Student']
   };
   const SUMMARY = { ch: 50, rows: 5 };    // summary box: characters per row and maximum rows (keep ch equal to width in index.html)
-  const MULTILINE = ['summary'];          // fields shown as a big text area (shown on the site with right-click / double-tap)
+  const MULTILINE = ['summary'];          // fields shown as a big text area (the summary text)
   const RENAMED = { type: 'function' };   // new name -> old name, so existing values are carried over
   const IMG_EXT = /\.(jpe?g|png|webp|gif)$/i;
   const $ = id => document.getElementById(id);
@@ -94,7 +94,7 @@
 
   /* ---------- info panel ---------- */
   FIELDS.forEach(f => {
-    const label = document.createElement('label'); label.textContent = f === 'summary' ? `summary (right-click / double-tap on the site, max ${SUMMARY.rows} rows)` : f;
+    const label = document.createElement('label'); label.textContent = f === 'summary' ? `summary (not shown on the site at the moment, max ${SUMMARY.rows} rows)` : f;
     let input;
     if (OPTIONS[f]) {
       input = document.createElement('select');

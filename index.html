@@ -50,9 +50,9 @@
   /* photos (the transparent layer on top keeps the image itself from being picked) */
   .photo { position: relative; touch-action: manipulation; }   /* manipulation: double-tap does not zoom */
   .photo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .has-info .photo { cursor: pointer; }
+  .photo.has-info { cursor: pointer; }
 
-  /* info box in the top-left corner of every photo of a project, shown after a click */
+  /* info box in the top-left corner of every photo of a project, shown on the photo that is clicked */
   .photo-info, #hint {
     background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88));
     white-space: pre-wrap;
@@ -68,7 +68,7 @@
     padding: 12px 18px;
     pointer-events: none;
   }
-  .show-info .photo-info { display: block; }
+  .photo.open .photo-info { display: block; }
   .photo-info a { color: inherit; pointer-events: auto; }
   #hint { position: fixed; bottom: 0; left: 0; z-index: 5; padding: 6px 14px; pointer-events: none; }
 
@@ -124,18 +124,18 @@
     const hint = document.getElementById('hint');
     let hasInfo = false;                               // does any photo have an info box?
 
-    // one switch for the whole page: a click shows the info on every photo, the next click hides it
-    const toggle = () => { if (hasInfo) document.body.classList.toggle('show-info'); };
+    // a click shows the info of that photo, another click on it (or a click on another photo) hides it
+    const closeAll = () => document.querySelectorAll('.photo.open').forEach(p => p.classList.remove('open'));
     gallery.addEventListener('click', e => {
       hint.hidden = true;
-      if (!e.target.closest('a')) toggle();            // a link in the CV: just follow it
+      const photo = e.target.closest('.photo');
+      if (!photo || e.target.closest('a')) return;     // a link in the CV: just follow it
+      const wasOpen = photo.classList.contains('open');
+      closeAll();
+      if (!wasOpen && photo.classList.contains('has-info')) photo.classList.add('open');
     });
     gallery.addEventListener('contextmenu', e => e.preventDefault());   // no right-click menu on the photos
-    document.addEventListener('keydown', e => {        // keyboard: i = same as a click, Esc = hide
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === 'Escape') document.body.classList.remove('show-info');
-      else if (e.key === 'i') toggle();
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
     let current = {};                                  // info of the latest project start
     items.forEach((item, idx) => {
@@ -165,6 +165,7 @@
         box.className = 'photo-info';
         addLinked(box, text);
         wrap.append(box);
+        wrap.classList.add('has-info');
         hasInfo = true;
       }
       gallery.append(wrap);
@@ -172,7 +173,6 @@
 
     // hint: stays until the first click
     if (hasInfo) {
-      gallery.classList.add('has-info');
       hint.textContent = (matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click') + ': info';
       hint.hidden = false;
     }

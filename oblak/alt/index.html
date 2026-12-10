@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OBLAK - Home cloud</title>
+<meta name="description" content="OBLAK is a concept for a small private home server: your photos, music, films and documents on your own device. Private, low-power, open source.">
+<meta property="og:title" content="OBLAK - Home cloud concept">
+<meta property="og:description" content="A concept for a small private home server. Private, low-power, open source.">
+<meta property="og:image" content="https://www.juraj.work/oblak/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<meta property="og:url" content="https://www.juraj.work/oblak/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#eddccb;--fg:#141413;--mu:#4f4a46;--pk:#c22668;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:400 17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 24px}img{display:block;width:100%;height:auto}
+header,section{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:2px solid var(--fg);padding:20px 0 88px}
+header{padding-bottom:40px}h1{font-size:clamp(56px,11vw,132px);line-height:1;letter-spacing:-.04em;grid-column:1/-1}
+.lead{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;grid-column:2}
+h2{font-size:26px;line-height:1.3}
+.big{font-size:26px;line-height:1.3;margin-bottom:32px;max-width:28ch}
+.r{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--fg);padding:14px 0}h3{font-size:17px}
+.r p{max-width:55ch}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:88px;align-items:start}
+.pics img{aspect-ratio:5/4;object-fit:cover}
+.hero{margin-bottom:88px}
+.note{color:var(--mu);font-size:14px;margin-top:16px}b.n{display:block;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--pk);letter-spacing:-.04em;margin-bottom:12px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--pk)}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.v div{border-top:1px solid var(--fg);padding-top:14px}
+.v b.n{font-size:clamp(48px,7vw,96px)}
+.v span{font-size:26px}
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;max-width:640px}.ui img{border-radius:18px}
+footer{border-top:2px solid var(--fg);padding:20px 0 48px}
+@media(max-width:700px){header,section,.r{grid-template-columns:1fr}
+.lead{grid-column:1}
+.r{gap:2px}
+.pics{grid-template-columns:1fr}}
+</style></head><body>
+<!--
+  HOW TO EDIT: change only the words between > and <
+  Search for the capital-letter headings (=====) to find a section.
+  One row = <div class="r"> with a title (h3) and a text (p).
+  Colours and sizes are in <style> above.
+-->
+<main>
+
+<!-- ===== TOP: title and opening sentence ===== -->
+  <header>
+    <h1>OBLAK</h1>
+    <p class="note" style="grid-column:1/-1">An independent, non-commercial project exploring private home storage and media services.</p>
+  </header>
+  <div class="hero">
+    <img alt="Pink OBLAK box on a wooden shelf" src="hero.jpg">
+  </div>
+
+<!-- ===== ABOUT ===== -->
+  <section>
+    <h2>About</h2>
+    <div>
+      <p class="big">A personal home cloud.</p>
+      <p>OBLAK is a small computer for your home network. It gives you a private place to store your photos, music, films and documents, and to open them from your phone, laptop or TV, at home over Wi-Fi or anywhere over the internet. No subscription, built on open-source software, and it runs on just a few watts.</p>
+    </div>
+  </section>
+
+<!-- ===== TWO VERSIONS ===== -->
+  <section>
+    <h2>Two versions</h2>
+    <div>
+      <p class="big">The same box with more or less space.</p>
+      <div class="v">
+        <div><b class="n">1 TB</b><span>Hardware cost: €275</span></div>
+        <div><b class="n">2 TB</b><span>Hardware cost: €375</span></div>
+      </div>
+      <div class="r">
+        <h3>Photos</h3>
+        <p>1 TB: about 150,000 photos. 2 TB: about 300,000.</p>
+      </div>
+      <div class="r">
+        <h3>Music</h3>
+        <p>1 TB: about 2,000 albums. 2 TB: about 4,000.</p>
+      </div>
+      <div class="r">
+        <h3>Films</h3>
+        <p>1 TB: about 300 films in HD. 2 TB: about 600.</p>
+      </div>
+      <p class="note">Rough figures, each for the whole drive used for one thing only.</p>
+    </div>
+  </section>
+
+<!-- ===== WORKS LIKE A DRIVE ===== -->
+  <section>
+    <h2>Works like a drive</h2>
+    <div>
+      <p class="big">Open, save and move your files as you would on any drive.</p>
+      <div class="r">
+        <h3>On your computer</h3>
+        <p>OBLAK appears as a network drive on Windows, macOS and Linux. Drag and drop files into your folders.</p>
+      </div>
+      <div class="r">
+        <h3>On your phone</h3>
+        <p>On iPhone, open it in the built-in Files app. On Android, use a file manager app that supports network drives.</p>
+      </div>
+      <div class="r">
+        <h3>At home</h3>
+        <p>Connect over Wi-Fi or a network cable. No internet connection is needed.</p>
+      </div>
+      <div class="r">
+        <h3>Away from home</h3>
+        <p>Switch on the VPN and your drive works the same way.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== THE INTERFACE ===== -->
+  <section>
+    <h2>The interface</h2>
+    <div>
+      <p class="big">One simple home screen for everything.</p>
+      <div class="ui">
+        <img alt="OBLAK home screen with icons for music, photos, films, DNS, containers, passwords, cloud, books and system" src="ui-home.jpg">
+        <img alt="OBLAK system page showing backups, temperature, CPU, memory and disk" src="ui-system.jpg">
+      </div>
+      <p class="note" style="margin:0 0 32px">Screenshots of the interface. Works in any browser on your phone or computer.</p>
+      <div class="r">
+        <h3>Home screen</h3>
+        <p>One icon for each app. Tap an icon to open music, photos, films or files. No addresses to remember.</p>
+      </div>
+      <div class="r">
+        <h3>Status at a glance</h3>
+        <p>An icon lights up while its service is running. The System icon says "all good", or tells you when updates or a backup need attention.</p>
+      </div>
+      <div class="r">
+        <h3>System page</h3>
+        <p>Temperature, processor, memory and disk space in small charts, plus a list of every service and whether it is up.</p>
+      </div>
+      <div class="r">
+        <h3>Updates</h3>
+        <p>See which apps have updates and install them with one button.</p>
+      </div>
+      <div class="r">
+        <h3>Backups</h3>
+        <p>See when the last backup ran and when the next one is due. Plug in a USB drive and press "Back up to USB". The page tells you when it is safe to remove the drive.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== SPECIALISED SERVICES ===== -->
+  <section>
+    <h2>Specialised services</h2>
+    <div>
+      <p class="big">Your own file, photo, music and film services on Android and iOS.</p>
+      <div class="r">
+        <h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3>
+        <p>Your own cloud storage. Sync folders with your computer, open files on your phone, and share them with family by link, as with Dropbox or Google Drive.<br>Phone app: <a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">Nextcloud for iOS and Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Photos: <a href="https://immich.app" target="_blank" rel="noopener">Immich</a></h3>
+        <p>Automatically back up pictures from your phone and browse them on any device.<br>Phone app: Immich for <a href="https://apps.apple.com/app/immich/id1613945652" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=app.alextran.immich" target="_blank" rel="noopener">Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Music: <a href="https://www.navidrome.org" target="_blank" rel="noopener">Navidrome</a></h3>
+        <p>Play and organise your music collection on any device.<br>Phone app: <a href="https://apps.apple.com/app/arpeggi/id6503619183" target="_blank" rel="noopener">Arpeggi for iOS</a>, or one of the <a href="https://www.navidrome.org/apps/" target="_blank" rel="noopener">apps for Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Films: <a href="https://jellyfin.org" target="_blank" rel="noopener">Jellyfin</a></h3>
+        <p>Play and organise your films and series collection on any device.<br>Phone app: Streamyfin for <a href="https://apps.apple.com/app/streamyfin/id6593660679" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin" target="_blank" rel="noopener">Android</a>.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== SAFER INTERNET ===== -->
+  <section>
+    <h2>Safer internet</h2>
+    <div>
+      <p class="big">More privacy and security when browsing the internet.</p>
+      <div class="r">
+        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
+        <p>Blocks unwanted ads and trackers across your entire network.</p>
+      </div>
+      <div class="r">
+        <h3>VPN: <a href="https://www.wireguard.com" target="_blank" rel="noopener">WireGuard</a></h3>
+        <p>Connect to your home network from anywhere in the world through an encrypted connection.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== THREE PHOTOS ===== -->
+  <div class="pics">
+    <img alt="OBLAK seen at an angle" src="angle.jpg">
+    <img alt="Close view of the textured pink corner" src="corner.jpg">
+    <img alt="OBLAK on a shelf next to a plant" src="shelf.jpg">
+  </div>
+
+<!-- ===== LOW-POWERED ===== -->
+  <section>
+    <h2>Low-powered</h2>
+    <div>
+      <p class="big">Uses about as much electricity as one LED bulb.</p>
+      <div class="r">
+        <h3>Per month</h3>
+        <p>About €1.30, at €0.35/kWh.</p>
+      </div>
+      <div class="r">
+        <h3>Silent</h3>
+        <p>No fans or moving parts.</p>
+      </div>
+      <p class="note">Estimate. Actual use depends on what the box is doing.</p>
+    </div>
+  </section>
+
+<!-- ===== PRIVATE AND SECURE ===== -->
+  <section>
+    <h2>Private and secure</h2>
+    <div>
+      <p class="big">Away from home, your connection is protected by an encrypted tunnel.</p>
+      <div class="r">
+        <h3>VPN</h3>
+        <p>Remote access goes through a WireGuard VPN: an encrypted connection with public-key authentication. Only devices with a key can connect.</p>
+      </div>
+      <div class="r">
+        <h3>Firewall</h3>
+        <p>Everything else from the internet is blocked.</p>
+      </div>
+      <div class="r">
+        <h3>Updates</h3>
+        <p>Security fixes are installed automatically.</p>
+      </div>
+      <div class="r">
+        <h3>Backups</h3>
+        <p>Plug in a USB drive, press Backup, and your files are copied to a second drive.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== SPECIFICATION ===== -->
+  <section>
+    <h2>Specification</h2>
+    <div>
+      <p class="big">A Raspberry Pi computer running Linux. Well known and tested.</p>
+      <div class="r">
+        <h3>The board</h3>
+        <p>Raspberry Pi CM5 with 4 GB of memory and a four-core Arm processor at 2.4 GHz.</p>
+      </div>
+      <div class="r">
+        <h3>European build</h3>
+        <p>The Raspberry Pi board is designed and manufactured in the United Kingdom, then assembled and programmed in Germany.</p>
+      </div>
+      <div class="r">
+        <h3><a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Linux</a></h3>
+        <p>Raspberry Pi OS, based on Debian Linux. Linux runs most of the world’s web servers.</p>
+      </div>
+      <div class="r">
+        <h3>Free and open source</h3>
+        <p>The apps cost nothing in licences and are regularly maintained and tested.</p>
+      </div>
+      <div class="r">
+        <h3>Custom software</h3>
+        <p>The device would come with custom software that makes it easy to update, back up and access your files.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== CONTACT ===== -->
+  <section>
+    <h2>Contact</h2>
+    <div>
+      <p class="big"><a href="mailto:juraj.bozic@tutamail.com?subject=OBLAK">juraj.bozic@tutamail.com</a></p>
+    </div>
+  </section>
+
+<!-- ===== FOOTER ===== -->
+  <footer>
+    OBLAK - Home cloud concept
+    <!-- When the pages exist, add: &nbsp;|&nbsp; <a href="impressum.html">Impressum</a> &nbsp;|&nbsp; <a href="datenschutz.html">Datenschutz</a> -->
+  </footer>
+</main>
+</body>
+</html>

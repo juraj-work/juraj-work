@@ -40,7 +40,18 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
 .lead{grid-column:1}
 .r{gap:2px}
 .pics{grid-template-columns:1fr}}
-.diagram {margin-top: 32px;}
+.diagram {margin-top: 40px;}
+
+
+.r.has-pv{cursor:pointer}
+
+.hd{grid-column:1;grid-row:1}
+.r>p,.pf{grid-column:2;grid-row:1}
+.pv{font:inherit;font-size:14px;color:var(--mu);background:none;border:0;border-bottom:1px solid currentColor;padding:0;margin-top:6px;cursor:pointer}
+.pv:hover{color:var(--pk)}.pv:after{content:" +"}.r.open .pv:after{content:" \2212"}
+.pf{display:none;margin:0;width:min(100%,190px)}.pf img{border-radius:26px;aspect-ratio:9/19.5;object-fit:cover}
+.r.open>p{display:none}.r.open>.pf{display:block}
+@media(max-width:700px){.r>p,.pf{grid-column:1;grid-row:2}}
 </style></head><body>
 
 <main>
@@ -86,21 +97,26 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
     <h2>Specialised services</h2>
     <div>
       <div class="r">
-        <h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3>
+        <div class="hd"><h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>Your own cloud storage. Sync folders with your computer, open files on your phone, and share them family by link.<br>Phone app: <a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">Nextcloud for iOS and Android</a>.</p>
+        <figure class="pf"><img loading="lazy" src="phone-files.jpg" width="600" height="1299" alt="Nextcloud on iPhone showing the OBLAK folders"></figure>
       </div>
       <div class="r">
-        <h3>Photos: <a href="https://immich.app" target="_blank" rel="noopener">Immich</a></h3>
+        <div class="hd"><h3>Photos: <a href="https://immich.app" target="_blank" rel="noopener">Immich</a></h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>Automatically back up pictures from your phone and browse them on any device.<br>Phone app: Immich for <a href="https://apps.apple.com/app/immich/id1613945652" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=app.alextran.immich" target="_blank" rel="noopener">Android</a>.</p>
+        <figure class="pf"><img loading="lazy" src="phone-photos.jpg" width="600" height="1299" alt="Immich on iPhone showing a photo grid"></figure>
       </div>
       <div class="r">
-        <h3>Music: <a href="https://www.navidrome.org" target="_blank" rel="noopener">Navidrome</a></h3>
+        <div class="hd"><h3>Music: <a href="https://www.navidrome.org" target="_blank" rel="noopener">Navidrome</a></h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>Play and organise your music collection on any device.<br>Phone app: <a href="https://apps.apple.com/app/arpeggi/id6503619183" target="_blank" rel="noopener">Arpeggi for iOS</a>, or one of the <a href="https://www.navidrome.org/apps/" target="_blank" rel="noopener">apps for Android</a>.</p>
+        <figure class="pf"><img loading="lazy" src="phone-music.jpg" width="600" height="1299" alt="Arpeggi on iPhone playing from Navidrome"></figure>
       </div>
       <div class="r">
-        <h3>Films: <a href="https://jellyfin.org" target="_blank" rel="noopener">Jellyfin</a></h3>
+        <div class="hd"><h3>Films: <a href="https://jellyfin.org" target="_blank" rel="noopener">Jellyfin</a></h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>Play and organise your films and series collection on any device.<br>Phone app: Streamyfin for <a href="https://apps.apple.com/app/streamyfin/id6593660679" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin" target="_blank" rel="noopener">Android</a>.</p>
+        <figure class="pf"><img loading="lazy" src="phone-films.jpg" width="600" height="1299" alt="Streamyfin on iPhone showing a film from Jellyfin"></figure>
       </div>
+
     </div>
   </section>
   
@@ -127,17 +143,15 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
   <section>
     <h2>The interface</h2>
     <div>
-      <div class="ui">
-        <img alt="OBLAK home screen with icons for music, photos, films, DNS, containers, passwords, cloud, books and system" src="ui-home.jpg">
-        <img alt="OBLAK system page showing temperature, CPU, memory and disk" src="ui-system.jpg">
-      </div>
       <div class="r">
-        <h3>Home screen</h3>
+        <div class="hd"><h3>Home screen</h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>One icon for each app. Tap to open.</p>
+        <figure class="pf"><img loading="lazy" src="phone-oblak-home.jpg" width="600" height="1299" alt="OBLAK home screen with icons for music, photos, films, DNS, containers, passwords, cloud, books and system"></figure>
       </div>
       <div class="r">
-        <h3>System page</h3>
+        <div class="hd"><h3>System page</h3><button class="pv" type="button" aria-expanded="false">Preview</button></div>
         <p>Temperature, memory, disk space, updates and backups at a glance.</p>
+        <figure class="pf"><img loading="lazy" src="phone-oblak-system.jpg" width="600" height="1299" alt="OBLAK system page showing temperature, CPU, memory and disk"></figure>
           </div>
       <div class="r">
               <h3>Updates and backups</h3>
@@ -210,5 +224,16 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
     <!-- When the pages exist, add: <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> -->
   </footer>
 </main>
+<script>
+document.querySelectorAll('.r').forEach(function(r){
+  var b=r.querySelector('.pv'); if(!b||!r.querySelector('.pf')) return;
+  r.classList.add('has-pv');
+  r.addEventListener('click',function(e){
+    if(e.target.closest('a')) return;
+    var o=r.classList.toggle('open');
+    b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Hide preview':'Preview';
+  });
+});
+</script>
 </body>
 </html>

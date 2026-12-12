@@ -51,7 +51,22 @@ header{border-top:0}
 .diagram{margin-top:40px}
 .homecloud{margin-top:15px}
 .sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:flex}
-@media(max-width:700px){.pvs{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.pvs figure{flex:0 0 calc(var(--r)*60vw);scroll-snap-align:start}}
+@media(max-width:700px){
+  .pvs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 8px;
+    overflow:visible;
+    padding-bottom:8px;
+  }
+  .pvs figure{
+    min-width:0;
+    width:100%;
+    flex:none;
+  }
+  .pvs figure.sc{grid-column:span 2}
+  .pvs img{width:100%;height:auto}
+}
 </style></head><body>
 
 <main>
@@ -144,7 +159,7 @@ header{border-top:0}
   <section class="sw">
     <h2><button class="tt" type="button" aria-expanded="false">// The interface</button></h2>
     <div>
-      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-home.jpg" alt="OBLAK home screen on a phone"><figcaption>Home screen</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-system.jpg" alt="OBLAK system page on a phone"><figcaption>System page</figcaption></figure><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen-PC</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page-PC</figcaption></figure></div>
+      <div class="pvs"><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page</figcaption></figure></div>
       <div class="r">
         <h3>Home screen</h3>
         <p>One icon for each app. Tap to open.</p>

@@ -40,24 +40,17 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
 .lead{grid-column:1}
 .r{gap:2px}
 .pics{grid-template-columns:1fr}}
-
-
-
-
-
-
-
 header{border-top:0}
 
 .tt{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.tt:after{content:" +";color:var(--pk)}.sw.open .tt:after{content:" \2212"}
-.tt:hover,.tt:focus-visible{color:var(--pk)}
+.tt:hover,.tt:focus-visible,.sw.open .tt{color:var(--pk)}
 .pvs{display:none;gap:16px;align-items:flex-start}
 .pvs figure{margin:0;min-width:0;flex:var(--r) 1 0}
 .pvs img{display:block;width:100%;height:auto;border-radius:26px}.pvs .sc img{border-radius:12px}
 .pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.4}.pvs figcaption a{color:inherit}
-.diagram{display:none;margin-top:0}
-.sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:flex}.sw.open .diagram{display:block}
+.diagram{margin-top:40px}
+.homecloud{margin-top:15px}
+.sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:flex}
 @media(max-width:700px){.pvs{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.pvs figure{flex:0 0 calc(var(--r)*60vw);scroll-snap-align:start}}
 </style></head><body>
 
@@ -73,10 +66,9 @@ header{border-top:0}
   </div>
 
 <!-- ===== ABOUT ===== -->
-  <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">About</button></h2>
-    <div>
-      <p class="big">Home cloud</p>
+  <section>
+    <h2>Home cloud</h2>
+    <div class="homecloud">
       <p>Oblak is a small computer that you plug in your router and it hosts your own home cloud. It gives you a place to store your photos, music, films and documents, and to open them from your phone, laptop or TV, at home over Wi-Fi or anywhere over the internet. No subscription, built on open-source software, and it runs on just a few watts.</p>
     <div class="diagram">
       <img src="oblak-diagram.svg" alt="Diagram: devices reach OBLAK at home through the router and away from home through an encrypted VPN">
@@ -87,9 +79,9 @@ header{border-top:0}
   
 <!-- ===== WORKS LIKE A DRIVE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Acts as a drive</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Works like a drive</button></h2>
     <div>
-      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"><figcaption>On your phone<br>iPhone Files app, or any Android file manager.</figcaption></figure><figure class="sc" style="--r:1.7266"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"><figcaption>On your computer<br>A normal network drive on Windows, macOS and Linux.</figcaption></figure></div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"><figcaption>On your phone</figcaption></figure><figure class="sc" style="--r:1.7266"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"><figcaption>On your computer</figcaption></figure></div>
 
       <div class="r">
         <h3>On your computer</h3>
@@ -104,9 +96,9 @@ header{border-top:0}
 
 <!-- ===== SPECIALISED SERVICES ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Specialised services</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Specialised services</button></h2>
     <div>
-      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files · Nextcloud<br><a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">App for iOS and Android</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos · Immich<br>App: <a href="https://apps.apple.com/app/immich/id1613945652" target="_blank" rel="noopener">iOS</a> · <a href="https://play.google.com/store/apps/details?id=app.alextran.immich" target="_blank" rel="noopener">Android</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music · Navidrome<br>App: <a href="https://apps.apple.com/app/arpeggi/id6503619183" target="_blank" rel="noopener">Arpeggi for iOS</a> · <a href="https://www.navidrome.org/apps/" target="_blank" rel="noopener">Android</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films · Jellyfin<br>Streamyfin: <a href="https://apps.apple.com/app/streamyfin/id6593660679" target="_blank" rel="noopener">iOS</a> · <a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin" target="_blank" rel="noopener">Android</a></figcaption></figure></div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files-Nextcloud</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos - Immich</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music - Navidrome</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films - Jellyfin</figcaption></figure></div>
       <div class="r">
         <h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3>
         <p>Your own cloud storage. Sync folders with your computer, open files on your phone, and share them family by link.<br>Phone app: <a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">Nextcloud for iOS and Android</a>.</p>
@@ -129,13 +121,10 @@ header{border-top:0}
   
   <!-- ===== SAFER INTERNET ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Safer internet</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Safer internet</button></h2>
     <div>
-      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard<br>Switches on by itself whenever you use mobile internet, so you never think about it. The small VPN badge is all you see.</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords · Vaultwarden<br>Works with the <a href="https://bitwarden.com/download/" target="_blank" rel="noopener">Bitwarden</a> apps.</figcaption></figure><figure class="sc" style="--r:1.227"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole<br>Blocks ads and trackers for every device at home.</figcaption></figure></div>
-      <div class="r">
-        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
-        <p>Blocks unwanted ads and trackers across your entire network.</p>
-      </div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords</figcaption></figure><figure class="sc" style="--r:1.227"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole</figcaption></figure></div>
+
       <div class="r">
         <h3>VPN: <a href="https://www.wireguard.com" target="_blank" rel="noopener">WireGuard</a></h3>
         <p>Connect to your home network from anywhere in the world through an encrypted connection.</p>
@@ -144,14 +133,18 @@ header{border-top:0}
         <h3>Passwords: <a href="https://github.com/dani-garcia/vaultwarden" target="_blank" rel="noopener">Vaultwarden</a></h3>
         <p>Keep your passwords on your own box. It works with the <a href="https://bitwarden.com/download/" target="_blank" rel="noopener">Bitwarden</a> apps and browser extensions.</p>
       </div>
+            <div class="r">
+        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
+        <p>Blocks unwanted ads and trackers across your entire network.</p>
+      </div>
     </div>
   </section>
 
 <!-- ===== THE INTERFACE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">The interface</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// The interface</button></h2>
     <div>
-      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-home.jpg" alt="OBLAK home screen on a phone"><figcaption>Home screen<br>On your phone</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-system.jpg" alt="OBLAK system page on a phone"><figcaption>System page<br>On your phone</figcaption></figure><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen<br>On your computer</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page<br>On your computer</figcaption></figure></div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-home.jpg" alt="OBLAK home screen on a phone"><figcaption>Home screen</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-system.jpg" alt="OBLAK system page on a phone"><figcaption>System page</figcaption></figure><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen-PC</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page-PC</figcaption></figure></div>
       <div class="r">
         <h3>Home screen</h3>
         <p>One icon for each app. Tap to open.</p>

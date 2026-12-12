@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OBLAK - Home cloud</title>
+<meta name="description" content="OBLAK is a concept for a small private home server">
+<meta property="og:title" content="OBLAK - Home cloud">
+<meta property="og:description" content="A concept for a home cloud">
+<meta property="og:image" content="https://www.juraj.work/oblak/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<meta property="og:url" content="https://www.juraj.work/oblak/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#eddccb;--fg:#141413;--mu:#4f4a46;--pk:#c22668;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:400 17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 24px}img{display:block;width:100%;height:auto}
+header,section{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:2px solid var(--fg);padding:20px 0 88px}
+header{padding-bottom:40px}h1{font-size:clamp(56px,11vw,132px);line-height:1;letter-spacing:-.04em;grid-column:1/-1}
+.lead{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;grid-column:2}
+h2{font-size:26px;line-height:1.3}
+.big{font-size:26px;line-height:1.3;margin-bottom:32px;max-width:28ch}
+.r:first-child,.pvs+.r{border-top:0;padding-top:10px}
+.r{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--fg);padding:14px 0}h3{font-size:17px}
+.r p{max-width:55ch}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:88px;align-items:start}
+.pics img{aspect-ratio:5/4;object-fit:cover}
+.hero{margin-bottom:88px}
+.note{color:var(--mu);font-size:14px;margin-top:16px}b.n{display:block;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--pk);letter-spacing:-.04em;margin-bottom:12px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--pk)}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.v div{border-top:1px solid var(--fg);padding-top:14px}
+.v b.n{font-size:clamp(48px,7vw,96px)}
+.v span{font-size:26px}
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;max-width:640px}.ui img{border-radius:18px}
+footer{border-top:2px solid var(--fg);padding:20px 0 48px}
+@media(max-width:700px){header,section,.r{grid-template-columns:1fr}
+.lead{grid-column:1}
+.r{gap:2px}
+.pics{grid-template-columns:1fr}}
+header{border-top:0}
+
+.tt{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tt:hover,.tt:focus-visible,.sw.open .tt{color:var(--pk)}
+.pvs{display:none;gap:16px;align-items:flex-start}
+.pvs figure{margin:0;min-width:0;flex:var(--r) 1 0}
+.pvs img{display:block;width:100%;height:auto;border-radius:26px}.pvs .sc img{border-radius:12px}
+.pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.4}.pvs figcaption a{color:inherit}
+.diagram{margin-top:40px}
+.homecloud{margin-top:15px}
+.sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:flex}
+@media(max-width:700px){
+  .pvs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 8px;
+    overflow:visible;
+    padding-bottom:8px;
+  }
+  .pvs figure{
+    min-width:0;
+    width:100%;
+    flex:none;
+  }
+  .pvs figure.sc{grid-column:span 2}
+  .pvs img{width:100%;height:auto}
+}
+</style></head><body>
+
+<main>
+
+<!-- ===== TOP: title and opening sentence ===== -->
+  <header>
+    <h1>OBLAK</h1>
+    <p class="note" style="grid-column:1/-1">An independent, non-commercial project exploring private home storage and media services.</p>
+  </header>
+  <div class="hero">
+    <img alt="Pink OBLAK box on a wooden shelf" src="hero.jpg">
+  </div>
+
+<!-- ===== ABOUT ===== -->
+  <section>
+    <h2>Home cloud</h2>
+    <div class="homecloud">
+      <p>Oblak is a small computer that you plug in your router and it hosts your own home cloud. It gives you a place to store your photos, music, films and documents, and to open them from your phone, laptop or TV, at home over Wi-Fi or anywhere over the internet. No subscription, built on open-source software, and it runs on just a few watts.</p>
+    <div class="diagram">
+      <img src="oblak-diagram.svg" alt="Diagram: devices reach OBLAK at home through the router and away from home through an encrypted VPN">
+    </div>
+  </div>
+  </section>
+
+  
+<!-- ===== WORKS LIKE A DRIVE ===== -->
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Works like a drive</button></h2>
+    <div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"><figcaption>On your phone</figcaption></figure><figure class="sc" style="--r:1.7266"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"><figcaption>On your computer</figcaption></figure></div>
+
+      <div class="r">
+        <h3>On your computer</h3>
+        <p>Oblak appears as a network drive on Windows, macOS and Linux. Drag and drop files into your folders.</p>
+      </div>
+      <div class="r">
+        <h3>On your phone</h3>
+        <p>On iPhone, open it in the built-in Files app. On Android, use a file manager app that supports network drives.</p>
+      </div>
+  </div>
+  </section>
+
+<!-- ===== SPECIALISED SERVICES ===== -->
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Specialised services</button></h2>
+    <div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files-Nextcloud</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos - Immich</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music - Navidrome</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films - Jellyfin</figcaption></figure></div>
+      <div class="r">
+        <h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3>
+        <p>Your own cloud storage. Sync folders with your computer, open files on your phone, and share them family by link.<br>Phone app: <a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">Nextcloud for iOS and Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Photos: <a href="https://immich.app" target="_blank" rel="noopener">Immich</a></h3>
+        <p>Automatically back up pictures from your phone and browse them on any device.<br>Phone app: Immich for <a href="https://apps.apple.com/app/immich/id1613945652" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=app.alextran.immich" target="_blank" rel="noopener">Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Music: <a href="https://www.navidrome.org" target="_blank" rel="noopener">Navidrome</a></h3>
+        <p>Play and organise your music collection on any device.<br>Phone app: <a href="https://apps.apple.com/app/arpeggi/id6503619183" target="_blank" rel="noopener">Arpeggi for iOS</a>, or one of the <a href="https://www.navidrome.org/apps/" target="_blank" rel="noopener">apps for Android</a>.</p>
+      </div>
+      <div class="r">
+        <h3>Films: <a href="https://jellyfin.org" target="_blank" rel="noopener">Jellyfin</a></h3>
+        <p>Play and organise your films and series collection on any device.<br>Phone app: Streamyfin for <a href="https://apps.apple.com/app/streamyfin/id6593660679" target="_blank" rel="noopener">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin" target="_blank" rel="noopener">Android</a>.</p>
+      </div>
+
+    </div>
+  </section>
+  
+  <!-- ===== SAFER INTERNET ===== -->
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Safer internet</button></h2>
+    <div>
+      <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords</figcaption></figure><figure class="sc" style="--r:1.227"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole</figcaption></figure></div>
+
+      <div class="r">
+        <h3>VPN: <a href="https://www.wireguard.com" target="_blank" rel="noopener">WireGuard</a></h3>
+        <p>Connect to your home network from anywhere in the world through an encrypted connection.</p>
+      </div>
+      <div class="r">
+        <h3>Passwords: <a href="https://github.com/dani-garcia/vaultwarden" target="_blank" rel="noopener">Vaultwarden</a></h3>
+        <p>Keep your passwords on your own box. It works with the <a href="https://bitwarden.com/download/" target="_blank" rel="noopener">Bitwarden</a> apps and browser extensions.</p>
+      </div>
+            <div class="r">
+        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
+        <p>Blocks unwanted ads and trackers across your entire network.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== THE INTERFACE ===== -->
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// The interface</button></h2>
+    <div>
+      <div class="pvs"><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page</figcaption></figure></div>
+      <div class="r">
+        <h3>Home screen</h3>
+        <p>One icon for each app. Tap to open.</p>
+      </div>
+      <div class="r">
+        <h3>System page</h3>
+        <p>Temperature, memory, disk space, updates and backups at a glance.</p>
+          </div>
+      <div class="r">
+              <h3>Updates and backups</h3>
+        <p>Security fixes install automatically. Plug in a USB drive, press Backup, and your files are copied to it.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== INSIDE: PRIVATE, SECURE, SIMPLE ===== -->
+  <section>
+    <h2>Specifications</h2>
+    <div>
+      <div class="r">
+        <h3>Mothboard</h3>
+        <p>Raspberry Pi CM5 mothboard</p>
+      </div>
+      <div class="r">
+        <h3>Processor</h3>
+        <p>Broadcom BCM2712 quad-core Cortex-A76 (ARMv8) 64-bit processor running at 2.4 GHz</p>
+    </div>
+          <div class="r">
+        <h3>Memory</h3>
+        <p>M.2 2280 - BPCI Express (PCIe) Gen.3x4 NVME 1.3</p>
+    </div>
+          <div class="r">
+        <h3>Power consumption</h3>
+        <p>Around 5W on idle</p>
+      </div>
+          <div class="r">
+        <h3>Operating System</h3>
+        <p>Linux (<a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi OS</a>) </p>
+    </div>
+  </div>
+  </section>
+  
+  <!-- ===== TWO VERSIONS ===== -->
+  <section>
+    <h2>Versions</h2>
+    <div>
+      <div class="r">
+        <h3>1TB - €275</h3>
+        <p>About 150,000 photos or 2,000 CDs or 300 Films</p>
+      </div>
+      <div class="r">
+        <h3>2TB - €375</h3>
+        <p>About 300,000 photos or 4,000 CDs or 600 Films</p>
+    </div>
+  </div>
+  </section>
+  
+<!-- ===== CONTACT ===== -->
+  <section>
+    <h2>Contact</h2>
+    <div>
+           <div class="r">
+        <h3>Email</h3>
+        <p><a href="mailto:juraj.bozic@tutamail.com?subject=OBLAK">juraj.bozic@tutamail.com</a></p>
+      </div>
+    
+  </div>
+  </section>
+
+  <!-- ===== THREE PHOTOS ===== -->
+  <div class="pics">
+    <img alt="OBLAK seen at an angle" src="angle.jpg">
+    <img alt="Close view of the textured pink corner" src="corner.jpg">
+    <img alt="OBLAK on a shelf next to a plant" src="shelf.jpg">
+  </div>
+
+<!-- ===== FOOTER AND DISCLAIMER ===== -->
+  <footer>
+    <p class="note" >Disclaimer: Oblak is an independent, non-commercial concept project by Juraj Božić. It is not a product, offer or advertisement, and nothing here can be ordered. Prices, figures and features are estimates and ideas, and may change or never exist. All product names, logos and trademarks (including Raspberry Pi, Nextcloud, Immich, Jellyfin, Navidrome, Pi-hole, WireGuard, Vaultwarden and Bitwarden) belong to their owners. This project is not affiliated with or endorsed by them.</p>
+    <!-- When the pages exist, add: <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> -->
+  </footer>
+</main>
+<script>
+document.querySelectorAll('.tt').forEach(function(b){
+  b.addEventListener('click',function(){
+    var o=b.closest('section').classList.toggle('open');
+    b.setAttribute('aria-expanded',String(o));
+  });
+});
+</script>
+</body>
+</html>

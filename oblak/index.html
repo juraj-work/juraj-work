@@ -40,13 +40,6 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
 .lead{grid-column:1}
 .r{gap:2px}
 .pics{grid-template-columns:1fr}}
-
-
-
-
-
-
-
 header{border-top:0}
 
 .tt{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
@@ -56,6 +49,7 @@ header{border-top:0}
 .pvs img{display:block;width:100%;height:auto;border-radius:26px}.pvs .sc img{border-radius:12px}
 .pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.4}.pvs figcaption a{color:inherit}
 .diagram{margin-top:40px}
+.homecloud{margin-top:15px}
 .sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:flex}
 @media(max-width:700px){.pvs{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.pvs figure{flex:0 0 calc(var(--r)*60vw);scroll-snap-align:start}}
 </style></head><body>
@@ -73,9 +67,8 @@ header{border-top:0}
 
 <!-- ===== ABOUT ===== -->
   <section>
-    <h2>About</h2>
-    <div>
-      <p class="big">Home cloud</p>
+    <h2>Home cloud</h2>
+    <div class="homecloud">
       <p>Oblak is a small computer that you plug in your router and it hosts your own home cloud. It gives you a place to store your photos, music, films and documents, and to open them from your phone, laptop or TV, at home over Wi-Fi or anywhere over the internet. No subscription, built on open-source software, and it runs on just a few watts.</p>
     <div class="diagram">
       <img src="oblak-diagram.svg" alt="Diagram: devices reach OBLAK at home through the router and away from home through an encrypted VPN">
@@ -86,7 +79,7 @@ header{border-top:0}
   
 <!-- ===== WORKS LIKE A DRIVE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Works like a drive</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Works like a drive</button></h2>
     <div>
       <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"><figcaption>On your phone</figcaption></figure><figure class="sc" style="--r:1.7266"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"><figcaption>On your computer</figcaption></figure></div>
 
@@ -103,7 +96,7 @@ header{border-top:0}
 
 <!-- ===== SPECIALISED SERVICES ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Specialised services</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Specialised services</button></h2>
     <div>
       <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files-Nextcloud</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos - Immich</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music - Navidrome</a></figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films - Jellyfin</figcaption></figure></div>
       <div class="r">
@@ -128,7 +121,7 @@ header{border-top:0}
   
   <!-- ===== SAFER INTERNET ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">Safer internet</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// Safer internet</button></h2>
     <div>
       <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords</figcaption></figure><figure class="sc" style="--r:1.227"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole</figcaption></figure></div>
 
@@ -149,7 +142,7 @@ header{border-top:0}
 
 <!-- ===== THE INTERFACE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">The interface</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">// The interface</button></h2>
     <div>
       <div class="pvs"><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-home.jpg" alt="OBLAK home screen on a phone"><figcaption>Home screen</figcaption></figure><figure class="ph" style="--r:0.4619"><img loading="lazy" src="phone-oblak-system.jpg" alt="OBLAK system page on a phone"><figcaption>System page</figcaption></figure><figure class="sc" style="--r:0.831"><img loading="lazy" src="screen-oblak-home.jpg" alt="OBLAK home screen on a computer"><figcaption>Home screen-PC</figcaption></figure><figure class="sc" style="--r:0.9574"><img loading="lazy" src="screen-oblak-system.jpg" alt="OBLAK system page on a computer"><figcaption>System page-PC</figcaption></figure></div>
       <div class="r">

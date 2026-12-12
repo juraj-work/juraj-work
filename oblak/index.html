@@ -42,18 +42,22 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
 .pics{grid-template-columns:1fr}}
 header{border-top:0}
 
-.tt{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.tt:hover,.tt:focus-visible,.sw.open .tt{color:var(--pk)}
+.tt{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+.tt:hover,.tt:focus-visible,.tt:active,.sw.open .tt{color:var(--pk)}
+.hint{display:block;margin-top:10px;font:400 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--fg)}
+.hint::before{content:"Show screenshots";border-bottom:1px solid currentColor;padding-bottom:3px}
+.sw.open .hint::before{content:"Hide screenshots"}
+.tt:hover .hint,.tt:active .hint,.tt:focus-visible .hint{color:var(--pk)}
 .sw>div{container-type:inline-size}
 .pvs{--A:calc(100cqw/4.3);--g:calc(var(--A)*.1);--H:calc(var(--A)/.4619);display:none;grid-template-columns:repeat(4,1fr);gap:var(--g);align-items:start}
-.pvs figure{margin:0;min-width:0}
+.pvs figure{margin:0;min-width:0}.pvs picture{display:block}
 .pvs .w1{grid-column:span 1}.pvs .w2{grid-column:span 2}.pvs .w3{grid-column:span 3}
 .pvs img{display:block;width:100%;height:var(--H);object-fit:cover;border-radius:22px}.pvs .sc img{border-radius:12px}
 .pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.4}.pvs figcaption a{color:inherit}
 .diagram{margin-top:40px}
 .homecloud{margin-top:15px}
 .sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:grid}
-@media(max-width:700px){.pvs img{border-radius:14px}.pvs .sc img{border-radius:8px}.pvs figcaption{font-size:12px}}
+@media(max-width:700px){.pvs{--A:calc(100cqw/2.1);grid-template-columns:repeat(2,1fr)}.pvs .w3,.pvs .m2{grid-column:span 2}.pvs img{border-radius:18px}.pvs .sc img{border-radius:10px}}
 </style></head><body>
 
 <main>
@@ -81,9 +85,9 @@ header{border-top:0}
   
 <!-- ===== WORKS LIKE A DRIVE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">// Works like a drive</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">Works like a drive<span class="hint"></span></button></h2>
     <div>
-      <div class="pvs"><figure class="w1 ph"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"><figcaption>On your phone</figcaption></figure><figure class="w3 sc"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"><figcaption>On your computer</figcaption></figure></div>
+      <div class="pvs"><figure class="w1 m2 ph"><picture><source media="(max-width:700px)" srcset="phone-drive-m.jpg"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"></picture><figcaption>On your phone</figcaption></figure><figure class="w3 sc"><picture><source media="(max-width:700px)" srcset="computer-drive-m.jpg"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"></picture><figcaption>On your computer</figcaption></figure></div>
 
       <div class="r">
         <h3>On your computer</h3>
@@ -98,7 +102,7 @@ header{border-top:0}
 
 <!-- ===== SPECIALISED SERVICES ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">// Specialised services</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">Specialised services<span class="hint"></span></button></h2>
     <div>
       <div class="pvs"><figure class="w1 ph"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files-Nextcloud</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos - Immich</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music - Navidrome</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films - Jellyfin</figcaption></figure></div>
       <div class="r">
@@ -123,7 +127,7 @@ header{border-top:0}
   
   <!-- ===== SAFER INTERNET ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">// Safer internet</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">Safer internet<span class="hint"></span></button></h2>
     <div>
       <div class="pvs"><figure class="w1 ph"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords</figcaption></figure><figure class="w2 sc"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole</figcaption></figure></div>
 
@@ -144,7 +148,7 @@ header{border-top:0}
 
 <!-- ===== THE INTERFACE ===== -->
   <section class="sw">
-    <h2><button class="tt" type="button" aria-expanded="false">// The interface</button></h2>
+    <h2><button class="tt" type="button" aria-expanded="false">The interface<span class="hint"></span></button></h2>
     <div>
       <div class="pvs"><figure class="w2 sc"><img loading="lazy" src="ui-home.jpg" alt="OBLAK home screen with one icon for each app"><figcaption>Home screen</figcaption></figure><figure class="w2 sc"><img loading="lazy" src="ui-system.jpg" alt="OBLAK system page with updates, backups and system resources"><figcaption>System page</figcaption></figure></div>
       <div class="r">

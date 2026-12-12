@@ -22,7 +22,7 @@ header{padding-bottom:40px}h1{font-size:clamp(56px,11vw,132px);line-height:1;let
 .lead{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;grid-column:2}
 h2{font-size:26px;line-height:1.3}
 .big{font-size:26px;line-height:1.3;margin-bottom:32px;max-width:28ch}
-.r:first-child{border-top:0;padding-top:10px}
+.r:first-child,.pvs+.r{border-top:0;padding-top:10px}
 .r{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--fg);padding:14px 0}h3{font-size:17px}
 .r p{max-width:55ch}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:88px;align-items:start}
@@ -40,18 +40,25 @@ footer{border-top:2px solid var(--fg);padding:20px 0 48px}
 .lead{grid-column:1}
 .r{gap:2px}
 .pics{grid-template-columns:1fr}}
-.diagram {margin-top: 40px;}
+header{border-top:0}
 
-
-
-
-.hd{grid-column:1}
-.pv{font:inherit;font-size:14px;color:var(--mu);background:none;border:0;border-bottom:1px solid currentColor;padding:0;margin-top:8px;cursor:pointer}
-.pv:hover{color:var(--pk)}.pv:after{content:" +"}section.open .pv:after{content:" \2212"}
-.pvs{display:none;grid-template-columns:repeat(4,1fr);gap:16px}
-.pvs figure{margin:0}.pvs img{border-radius:26px;aspect-ratio:9/19.5;object-fit:cover}.pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px}
-section.open .pvs{display:grid}section.open .r{display:none}
-@media(max-width:700px){.pvs{grid-template-columns:repeat(2,1fr)}}
+.tt{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+.tt:hover,.tt:focus-visible,.tt:active,.sw.open .tt{color:var(--pk)}
+.hint{display:flex;align-items:center;gap:10px;margin-top:10px;font:400 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--pk)}
+.hint::before{content:"Show screenshots";border-bottom:1px solid currentColor;padding-bottom:3px}
+.hint::after{content:"+";display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--pk);border-radius:50%;font-size:17px;line-height:1;padding-bottom:1px;transition:background .15s,color .15s}
+.tt:hover .hint::after,.tt:active .hint::after{background:var(--pk);color:var(--bg)}
+.sw.open .hint::before{content:"Hide screenshots"}.sw.open .hint::after{content:"\2212"}
+.sw>div{container-type:inline-size}
+.pvs{--A:calc(100cqw/4.3);--g:calc(var(--A)*.1);--H:calc(var(--A)/.4619);display:none;grid-template-columns:repeat(4,1fr);gap:var(--g);align-items:start}
+.pvs figure{margin:0;min-width:0}.pvs picture{display:block}
+.pvs .w1{grid-column:span 1}.pvs .w2{grid-column:span 2}.pvs .w3{grid-column:span 3}
+.pvs img{display:block;width:100%;height:var(--H);object-fit:cover;border-radius:22px}.pvs .sc img{border-radius:12px}
+.pvs figcaption{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.4}.pvs figcaption a{color:inherit}
+.diagram{margin-top:40px}
+.homecloud{margin-top:15px}
+.sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:grid}
+@media(max-width:700px){.pvs{--A:calc(100cqw/2.1);grid-template-columns:repeat(2,1fr)}.pvs .w3,.pvs .m2{grid-column:span 2}.pvs img{border-radius:18px}.pvs .sc img{border-radius:10px}}
 </style></head><body>
 
 <main>
@@ -67,20 +74,21 @@ section.open .pvs{display:grid}section.open .r{display:none}
 
 <!-- ===== ABOUT ===== -->
   <section>
-    <h2>About</h2>
-    <div>
-      <p class="big">Home cloud</p>
+    <h2>Home cloud</h2>
+    <div class="homecloud">
       <p>Oblak is a small computer that you plug in your router and it hosts your own home cloud. It gives you a place to store your photos, music, films and documents, and to open them from your phone, laptop or TV, at home over Wi-Fi or anywhere over the internet. No subscription, built on open-source software, and it runs on just a few watts.</p>
     <div class="diagram">
       <img src="oblak-diagram.svg" alt="Diagram: devices reach OBLAK at home through the router and away from home through an encrypted VPN">
     </div>
+  </div>
   </section>
 
   
 <!-- ===== WORKS LIKE A DRIVE ===== -->
-  <section>
-    <h2>Acts as a drive</h2>
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Works like a drive<span class="hint"></span></button></h2>
     <div>
+      <div class="pvs"><figure class="w1 m2 ph"><picture><source media="(max-width:700px)" srcset="phone-drive-m.jpg"><img loading="lazy" src="phone-drive.jpg" alt="The OBLAK drive in the iPhone Files app"></picture><figcaption>On your phone</figcaption></figure><figure class="w3 sc"><picture><source media="(max-width:700px)" srcset="computer-drive-m.jpg"><img loading="lazy" src="computer-drive.jpg" alt="The OBLAK drive in a file manager on Linux"></picture><figcaption>On your computer</figcaption></figure></div>
 
       <div class="r">
         <h3>On your computer</h3>
@@ -90,13 +98,14 @@ section.open .pvs{display:grid}section.open .r{display:none}
         <h3>On your phone</h3>
         <p>On iPhone, open it in the built-in Files app. On Android, use a file manager app that supports network drives.</p>
       </div>
+  </div>
   </section>
 
 <!-- ===== SPECIALISED SERVICES ===== -->
-  <section>
-    <div class="hd"><h2>Specialised services</h2><button class="pv" type="button" aria-expanded="false">Preview</button></div>
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Specialised services<span class="hint"></span></button></h2>
     <div>
-      <div class="pvs"><figure><img loading="lazy" src="phone-files.jpg" width="600" height="1299" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files · Nextcloud</figcaption></figure><figure><img loading="lazy" src="phone-photos.jpg" width="600" height="1299" alt="Immich on iPhone showing a photo grid"><figcaption>Photos · Immich</figcaption></figure><figure><img loading="lazy" src="phone-music.jpg" width="600" height="1299" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music · Navidrome</figcaption></figure><figure><img loading="lazy" src="phone-films.jpg" width="600" height="1299" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films · Jellyfin</figcaption></figure></div>
+      <div class="pvs"><figure class="w1 ph"><img loading="lazy" src="phone-files.jpg" alt="Nextcloud on iPhone showing the OBLAK folders"><figcaption>Files-Nextcloud</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-photos.jpg" alt="Immich on iPhone showing a photo grid"><figcaption>Photos - Immich</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-music.jpg" alt="Arpeggi on iPhone playing from Navidrome"><figcaption>Music - Navidrome</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-films.jpg" alt="Streamyfin on iPhone showing a film from Jellyfin"><figcaption>Films - Jellyfin</figcaption></figure></div>
       <div class="r">
         <h3>Files: <a href="https://nextcloud.com" target="_blank" rel="noopener">Nextcloud</a></h3>
         <p>Your own cloud storage. Sync folders with your computer, open files on your phone, and share them family by link.<br>Phone app: <a href="https://nextcloud.com/install/#install-clients" target="_blank" rel="noopener">Nextcloud for iOS and Android</a>.</p>
@@ -118,13 +127,11 @@ section.open .pvs{display:grid}section.open .r{display:none}
   </section>
   
   <!-- ===== SAFER INTERNET ===== -->
-  <section>
-    <h2>Safer internet</h2>
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// Safer internet<span class="hint"></span></button></h2>
     <div>
-      <div class="r">
-        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
-        <p>Blocks unwanted ads and trackers across your entire network.</p>
-      </div>
+      <div class="pvs"><figure class="w1 ph"><img loading="lazy" src="phone-vpn.jpg" alt="iPhone control centre with the small VPN badge ringed in pink"><figcaption>VPN · WireGuard</figcaption></figure><figure class="w1 ph"><img loading="lazy" src="phone-passwords.jpg" alt="Vaultwarden vault in the Bitwarden iPhone app"><figcaption>Passwords</figcaption></figure><figure class="w2 sc"><img loading="lazy" src="pihole.jpg" alt="Pi-hole dashboard with blocked queries"><figcaption>Ad blocking · Pi-hole</figcaption></figure></div>
+
       <div class="r">
         <h3>VPN: <a href="https://www.wireguard.com" target="_blank" rel="noopener">WireGuard</a></h3>
         <p>Connect to your home network from anywhere in the world through an encrypted connection.</p>
@@ -133,14 +140,18 @@ section.open .pvs{display:grid}section.open .r{display:none}
         <h3>Passwords: <a href="https://github.com/dani-garcia/vaultwarden" target="_blank" rel="noopener">Vaultwarden</a></h3>
         <p>Keep your passwords on your own box. It works with the <a href="https://bitwarden.com/download/" target="_blank" rel="noopener">Bitwarden</a> apps and browser extensions.</p>
       </div>
+            <div class="r">
+        <h3>Ad blocking: <a href="https://pi-hole.net" target="_blank" rel="noopener">Pi-hole</a></h3>
+        <p>Blocks unwanted ads and trackers across your entire network.</p>
+      </div>
     </div>
   </section>
 
 <!-- ===== THE INTERFACE ===== -->
-  <section>
-    <div class="hd"><h2>The interface</h2><button class="pv" type="button" aria-expanded="false">Preview</button></div>
+  <section class="sw">
+    <h2><button class="tt" type="button" aria-expanded="false">// The interface<span class="hint"></span></button></h2>
     <div>
-      <div class="pvs"><figure><img loading="lazy" src="phone-oblak-home.jpg" width="600" height="1299" alt="OBLAK home screen with icons for music, photos, films, DNS, containers, passwords, cloud, books and system"><figcaption>Home screen</figcaption></figure><figure><img loading="lazy" src="phone-oblak-system.jpg" width="600" height="1299" alt="OBLAK system page showing temperature, CPU, memory and disk"><figcaption>System page</figcaption></figure></div>
+      <div class="pvs"><figure class="w2 sc"><img loading="lazy" src="ui-home.jpg" alt="OBLAK home screen with one icon for each app"><figcaption>Home screen</figcaption></figure><figure class="w2 sc"><img loading="lazy" src="ui-system.jpg" alt="OBLAK system page with updates, backups and system resources"><figcaption>System page</figcaption></figure></div>
       <div class="r">
         <h3>Home screen</h3>
         <p>One icon for each app. Tap to open.</p>
@@ -180,6 +191,7 @@ section.open .pvs{display:grid}section.open .r{display:none}
         <h3>Operating System</h3>
         <p>Linux (<a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi OS</a>) </p>
     </div>
+  </div>
   </section>
   
   <!-- ===== TWO VERSIONS ===== -->
@@ -194,6 +206,7 @@ section.open .pvs{display:grid}section.open .r{display:none}
         <h3>2TB - €375</h3>
         <p>About 300,000 photos or 4,000 CDs or 600 Films</p>
     </div>
+  </div>
   </section>
   
 <!-- ===== CONTACT ===== -->
@@ -205,6 +218,7 @@ section.open .pvs{display:grid}section.open .r{display:none}
         <p><a href="mailto:juraj.bozic@tutamail.com?subject=OBLAK">juraj.bozic@tutamail.com</a></p>
       </div>
     
+  </div>
   </section>
 
   <!-- ===== THREE PHOTOS ===== -->
@@ -221,10 +235,10 @@ section.open .pvs{display:grid}section.open .r{display:none}
   </footer>
 </main>
 <script>
-document.querySelectorAll('.pv').forEach(function(b){
+document.querySelectorAll('.tt').forEach(function(b){
   b.addEventListener('click',function(){
     var o=b.closest('section').classList.toggle('open');
-    b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Hide preview':'Preview';
+    b.setAttribute('aria-expanded',String(o));
   });
 });
 </script>

@@ -61,6 +61,23 @@ header{border-top:0}
 .sw.open .r,.sw.open p{display:none}.sw.open .pvs{display:grid}
 @media(max-width:700px){.pvs{--A:calc(100cqw/2.1);grid-template-columns:repeat(2,1fr)}.pvs .w3,.pvs .m2{grid-column:span 2}.pvs img{border-radius:18px}.pvs .sc img{border-radius:10px}}
 .pr{color:var(--pk)}
+
+/* storage mix and cost graph */
+section>div{min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.btns button{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid var(--fg);padding:4px 14px;cursor:pointer}
+.btns button.on{background:var(--fg);color:var(--bg)}
+.fit{margin:0 0 32px}.fit b{font-weight:400;white-space:nowrap}
+.row{display:flex;align-items:center;gap:16px;border-top:1px solid var(--fg);padding:8px 0}
+.row>span:first-of-type{flex:1}
+.row input{width:36px;font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid var(--fg);text-align:right;border-radius:0}
+.pay{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:0}
+.amt{white-space:nowrap}
+.pay input{width:3.2em;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--fg);border-radius:0;text-align:center;padding:0;margin:0 4px}
+.pay input{-moz-appearance:textfield;appearance:textfield}.pay input::-webkit-inner-spin-button,.pay input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#ch{display:block;width:100%;height:auto;margin-top:16px}
+#ch text{font-size:14px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+#big{margin:24px 0 0}
 </style></head><body>
 
 <main>
@@ -169,6 +186,23 @@ header{border-top:0}
     </div>
   </section>
 
+  
+ 
+<!-- ===== HOW MUCH FITS ===== -->
+  <!-- ===== PRICE AND STORAGE ===== -->
+  <section>
+    <h2>Price and storage</h2>
+    <div>
+      <div class="btns" id="ver"></div>
+      <p class="fit" id="fit"></p>
+      <svg id="ch" role="img" aria-label="Total cost over 10 years: subscriptions versus OBLAK"></svg>
+      <p class="note" style="margin-top:4px;text-align:right">Years</p>
+      <label class="pay" style="margin-top:16px"><span>Subscriptions you pay now</span><span class="amt">€ <input id="sub" type="number" inputmode="numeric" min="0" max="999" value="12"> /month</span></label>
+      <p id="big" style="margin-top:16px;font-weight:700"></p>
+    </div>
+  </section>
+
+
 <!-- ===== INSIDE: PRIVATE, SECURE, SIMPLE ===== -->
   <section>
     <h2>Specifications</h2>
@@ -195,22 +229,7 @@ header{border-top:0}
     </div>
   </div>
   </section>
-  
-  <!-- ===== TWO VERSIONS ===== -->
-  <section>
-    <h2>Versions</h2>
-    <div>
-      <div class="r">
-        <h3><span class="pr">1TB - €275</span></h3>
-        <p>About 150,000 photos or 2,000 CDs or 300 Films</p>
-      </div>
-      <div class="r">
-        <h3><span class="pr">2TB - €375</span></h3>
-        <p>About 300,000 photos or 4,000 CDs or 600 Films</p>
-    </div>
-  </div>
-  </section>
-  
+
 <!-- ===== CONTACT ===== -->
   <section>
     <h2>Contact</h2>
@@ -232,7 +251,7 @@ header{border-top:0}
 
 <!-- ===== FOOTER AND DISCLAIMER ===== -->
   <footer>
-    <p class="note" >Disclaimer: Oblak is an independent, non-commercial concept project by Juraj Božić. It is not a product, offer or advertisement, and nothing here can be ordered. Prices, figures and features are estimates and ideas, and may change or never exist. All product names, logos and trademarks (including Raspberry Pi, Nextcloud, Immich, Jellyfin, Navidrome, Pi-hole, WireGuard, Vaultwarden and Bitwarden) belong to their owners. This project is not affiliated with or endorsed by them.</p>
+    <p class="note" >Disclaimer: Oblak is an independent, non-commercial concept project by Juraj Božić. It is not a product, offer or advertisement, and nothing here can be ordered. Prices, figures and features are estimates and ideas, and may change or never exist. Cost figures leave out electricity and assume €10 per CD; storage figures are based on about 150,000 photos or 2,000 CDs or 300 films per TB. All product names, logos and trademarks (including Raspberry Pi, Nextcloud, Immich, Jellyfin, Navidrome, Pi-hole, WireGuard, Vaultwarden and Bitwarden) belong to their owners. This project is not affiliated with or endorsed by them.</p>
     <!-- When the pages exist, add: <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> -->
   </footer>
 </main>
@@ -243,6 +262,38 @@ document.querySelectorAll('.tt').forEach(function(b){
     b.setAttribute('aria-expanded',String(o));
   });
 });
+var $=function(i){return document.getElementById(i)},fmt=function(n){return Math.round(n).toLocaleString('en')};
+function btns(id,names,fn){
+  var el=$(id);el.innerHTML=names.map(function(n){return '<button type="button">'+n+'</button>'}).join('');
+  [].forEach.call(el.children,function(b,i){b.onclick=function(){[].forEach.call(el.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});fn(i)}});
+  el.children[0].click();
+}
+/* 03 costs */
+var price=275,EL=0;
+function cost(){
+  var m=+$('sub').value||0;
+  var sy=m*12,ny=sy-EL,tc=ny>0?price/ny:99,s10=sy*10,o10=price+EL*10,mx=Math.max(s10,o10,1),
+      step=[25,50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000].filter(function(x){return x*5>=mx})[0]||50000,top=step*5,
+      mob=innerWidth<=760,W=Math.round($('ch').parentNode.clientWidth)||340,H=mob?Math.round(innerHeight*.5):440,L=76,R=8,T=36,B=32,ink='#141413',
+      X=function(t){return L+(W-L-R)*t/10},Y=function(v){return T+(H-T-B)*(1-v/top)},P=function(a){return a.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ')},
+      o='<defs><pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="'+ink+'" stroke-width="2"/></pattern><pattern id="x" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="'+ink+'" stroke-width="1.5"/></pattern></defs>';
+  for(var i=0;i<=5;i++){var v=step*i;o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+ink+'" stroke-width="'+(i?1:2)+'" stroke-opacity="'+(i?.35:1)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+5)+'" text-anchor="end">€'+fmt(v)+'</text>'}
+  for(i=0;i<=10;i+=mob?5:1)o+='<text x="'+(i==10?W-R:X(i))+'" y="'+(H-8)+'" text-anchor="'+(i==10?'end':'middle')+'">'+i+'</text>';
+  var both=tc<=10?[[0,0],[tc,sy*tc],[10,o10],[10,0]]:[[0,0],[10,s10],[10,0]];
+  o+='<polygon points="'+P(both)+'" fill="url(#x)" opacity=".6"/>';
+  if(tc<=10)o+='<polygon points="'+P([[tc,sy*tc],[10,s10],[10,o10]])+'" fill="url(#d)" opacity=".6"/>';
+  o+='<path d="M'+X(0)+','+Y(0)+' L'+X(10)+','+Y(s10)+'" stroke="'+ink+'" stroke-width="2" fill="none"/>';
+  o+='<path d="M'+X(0)+','+Y(price)+' L'+X(10)+','+Y(o10)+'" stroke="'+ink+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+  o+='<text x="'+(W-R)+'" y="'+(Y(s10)-10)+'" text-anchor="end">Subscriptions €'+fmt(s10)+'</text>';
+  o+='<text x="'+(W-R)+'" y="'+(Y(o10)-14)+'" text-anchor="end">OBLAK €'+fmt(o10)+'</text>';
+  if(tc<=10)o+='<circle cx="'+X(tc)+'" cy="'+Y(sy*tc)+'" r="8" fill="#eddccb" stroke="'+ink+'" stroke-width="4"/>';
+  $('ch').setAttribute('viewBox','0 0 '+W+' '+H);$('ch').innerHTML=o;
+  var k=s10-o10;
+  $('big').textContent=!m?'Enter what you pay per month.':k>0?'After 10 years you save €'+fmt(k)+', enough for '+fmt(k/10)+' CDs.':'Over 10 years, subscriptions cost €'+fmt(-k)+' less.';
+}
+$('sub').oninput=cost;addEventListener('resize',cost);
+function fit(tb){$('fit').innerHTML='Holds about <b>'+fmt(150000*tb)+' photos</b> or <b>'+fmt(2000*tb)+' CDs</b> or <b>'+fmt(300*tb)+' films</b>.'}
+btns('ver',['1 TB · €275','2 TB · €375'],function(i){price=[275,375][i];fit(i+1);cost()});
 </script>
 </body>
 </html>
